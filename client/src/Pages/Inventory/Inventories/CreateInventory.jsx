@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createInventory } from "../../../redux/action/inventory";
 import { Clear, UploadFile } from "@mui/icons-material";
-import FileBase from "react-file-base64";
 import { useNavigate } from "react-router-dom";
 import { Upload } from "../../../utils";
 import { deleteAllImagesReducer } from "../../../redux/reducer/upload";

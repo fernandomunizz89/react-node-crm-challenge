@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createSociety } from "../../../redux/action/society";
 import { CheckBox, Clear, UploadFile } from "@mui/icons-material";
-import FileBase from "react-file-base64";
 import { useNavigate } from "react-router-dom";
 import { deleteAllImagesReducer } from "../../../redux/reducer/upload";
 import { Upload } from "../../../utils";
