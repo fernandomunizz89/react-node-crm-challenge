@@ -1,10 +1,8 @@
 import express from 'express'
-import logger from "js-notifiers"
 
 import { getNotification, getNotifications,  createRequestNotification, deleteNotification, deleteWholeCollection } from '../controllers/notification.js'
 
 const router = express.Router()
-logger()
 
 // GET
 router.get('/get/single/:notificationId', getNotification)
