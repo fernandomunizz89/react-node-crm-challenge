@@ -7,7 +7,7 @@ import {
   PiXLight,
 } from "react-icons/pi";
 import { Divider, Dialog, DialogContent, DialogTitle, Slide, DialogActions } from "@mui/material";
-import useEmployeeValidation from "../../hooks/useEmployeeValidation";
+import useUserValidation from "../../hooks/useUserValidation";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -27,7 +27,7 @@ const EditModal = ({ open, setOpen }) => {
 
   /////////////////////////////////////// STATES ///////////////////////////////////////
   const [employeeData, setEmployeeData] = useState(currentEmployee || initialEmployeeState);
-  const { errors, validateEmployee, clearError, clearAllErrors } = useEmployeeValidation();
+  const { errors, validateUser, clearError, clearAllErrors } = useUserValidation();
 
   /////////////////////////////////////// USE EFFECT ///////////////////////////////////////
   useEffect(() => {
@@ -40,7 +40,7 @@ const EditModal = ({ open, setOpen }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    if (!validateEmployee(employeeData, false)) {
+    if (!validateUser(employeeData, false)) {
       return;
     }
 

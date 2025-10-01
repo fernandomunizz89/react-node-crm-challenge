@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-const useEmployeeValidation = () => {
+const useUserValidation = () => {
   const [errors, setErrors] = useState({});
 
-  const validateEmployee = (employeeData, isCreating = false) => {
-    const { firstName, lastName, username, password, phone, email} = employeeData;
+  const validateUser = (userData, isCreating = false) => {
+    const { firstName, lastName, username, password, phone, email} = userData;
     const newErrors = {};
     // Requires @ symbol and domain with extension
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,10 +45,10 @@ const useEmployeeValidation = () => {
 
   return {
     errors,
-    validateEmployee,
+    validateUser,
     clearError,
     clearAllErrors,
   };
 };
 
-export default useEmployeeValidation;
+export default useUserValidation;

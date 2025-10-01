@@ -5,7 +5,7 @@ import { Path } from "../../utils";
 import { Chip, FormControl, Input, InputAdornment, Tooltip } from "@mui/material";
 import { PiMagnifyingGlass } from "react-icons/pi";
 import { FiFilter } from "react-icons/fi";
-import CreateUser from "./CreateEmployee";
+import CreateUser from "./CreateUser";
 import Filter from "./Filter";
 
 const Topbar = ({ setIsFiltered, isFiltered }) => {
@@ -22,27 +22,28 @@ const Topbar = ({ setIsFiltered, isFiltered }) => {
   const descriptionElementRef = useRef(null);
 
   ///////////////////////////////////////// STATES ///////////////////////////////////////////////////
-  const [open, setOpen] = useState(false);
+  const [openEmployee, setOpenEmployee] = useState(false);
+  const [openClient, setOpenClient] = useState(false);
   const [openFilters, setOpenFilters] = useState(false);
   const [scroll, setScroll] = useState("paper");
 
   ///////////////////////////////////////// USE EFFECTS ///////////////////////////////////////////////////
   useEffect(() => {
-    if (open) {
+    if (openEmployee || openClient) {
       const { current: descriptionElement } = descriptionElementRef;
       if (descriptionElement != null) {
         descriptionElement.focus();
       }
     }
-  }, [open]);
+  }, [openEmployee, openClient]);
 
   ///////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////
   const handleToggleFilters = () => {
     setOpenFilters((pre) => !pre);
   };
 
-  const handleCreateopen = (scrollType) => () => {
-    setOpen(true);
+  const handleOpenModal = (setModalOpen, scrollType) => () => {
+    setModalOpen(true);
     setScroll(scrollType);
   };
 
@@ -90,7 +91,7 @@ const Topbar = ({ setIsFiltered, isFiltered }) => {
             </Tooltip>
             <div>
               <Tooltip title="Add New Employee" placement="top" arrow>
-                <div onClick={handleCreateopen("body")}>
+                <div onClick={handleOpenModal(setOpenEmployee, "body")}>
                   <button className="bg-primary-red hover:bg-red-400 transition-all text-white w-[44px] h-[44px] flex justify-center items-center rounded-full shadow-xl">
                     <Add />
                   </button>
@@ -116,10 +117,20 @@ const Topbar = ({ setIsFiltered, isFiltered }) => {
                 />
               </FormControl>
             </div>
+            <div>
+              <Tooltip title="Add New Client" placement="top" arrow>
+                <div onClick={handleOpenModal(setOpenClient, "body")}>
+                  <button className="bg-primary-red hover:bg-red-400 transition-all text-white w-[44px] h-[44px] flex justify-center items-center rounded-full shadow-xl">
+                    <Add />
+                  </button>
+                </div>
+              </Tooltip>
+            </div>
           </div>
         )}
       </div>
-      <CreateUser open={open} scroll={scroll} setOpen={setOpen} />
+      <CreateUser open={openEmployee} scroll={scroll} setOpen={setOpenEmployee} userType="employee" />
+      <CreateUser open={openClient} scroll={scroll} setOpen={setOpenClient} userType="client" />
       <Filter open={openFilters} setOpen={setOpenFilters} setIsFiltered={setIsFiltered} />
     </div>
   );
