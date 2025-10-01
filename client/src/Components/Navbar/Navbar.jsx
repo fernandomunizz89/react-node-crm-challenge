@@ -1,5 +1,5 @@
 import { Avatar, Divider, IconButton, Tooltip } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Dropdown } from "@mui/base/Dropdown";
 import { Menu } from "@mui/base/Menu";
@@ -21,6 +21,7 @@ import { getNotifications } from "../../redux/action/notification";
 import { getTasks } from "../../redux/action/task";
 import ChangePassword from "../../Pages/Auth/ChangePassword";
 import TimeZone from "../TimeZone/TimeZone";
+import { format } from "timeago.js";
 
 const blue = {
   100: "#DAECFF",
@@ -103,6 +104,11 @@ const Navbar = ({ setShowSidebar }) => {
 
   /////////////////////////////////////////// STATES ////////////////////////////////////////////////
   const [openPasswordChange, setOpenPasswordChange] = useState(false);
+
+  ////////////////////////////////////// COMPUTED VALUES ////////////////////////////////////////////
+  const activeTasks = useMemo(() => {
+    return tasks.filter(task => !task.isArchived);
+  }, [tasks]);
 
   /////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
   useEffect(() => {
@@ -206,25 +212,50 @@ const Navbar = ({ setShowSidebar }) => {
                       <PiAlarm className="text-[25px] font-bold" />
                     </MenuButton>
                   </Tooltip>
-                <Menu slots={{ listbox: StyledListbox }}>
-                  {tasks.slice(0, 5).map((task, index) => (
-                    <React.Fragment key={index}>
-                      <StyledMenuItem className="text-gray-600 flex">
-                        <div>
-                          <span className="text-lg font-light text-sky-400">{task.title}</span>
-                          <br />
-                          {task.description}
-                          <br />
+                  <Menu slots={{ listbox: StyledListbox, root: 'div' }} slotProps={{ root: { style: { zIndex: 9999999 } } }}>
+                    {activeTasks.length > 0 ? (
+                      <div className="flex flex-col gap-[8px]">
+                        <div className="w-full bg-sky-400 font-primary text-2xl text-white p-4">
+                          Your Tasks
                         </div>
-                      </StyledMenuItem>
-                    </React.Fragment>
-                  ))}
-                  {tasks.length > 5 && (
-                    <Link to="/tasks" className="hover:underline text-blue-500 ">
-                      More
-                    </Link>
-                  )}
-                </Menu>
+                        {activeTasks.slice(0, 5).map((task, index) => (
+                          <React.Fragment key={task._id || index}>
+                            <StyledMenuItem
+                              onClick={() => navigate("/tasks")}
+                              className="text-gray-600 flex items-center gap-2">
+                              <div>
+                                <PiAlarm className="text-[40px] text-gray-400" />
+                              </div>
+                              <div className="font-primary">
+                                <span className="text-lg font-light text-sky-400 font-primary">
+                                  {task.newTaskComment}
+                                </span>
+                                <br />
+                                Deadline: {format(task.newTaskDeadline)}
+                                <br />
+                              </div>
+                            </StyledMenuItem>
+                          </React.Fragment>
+                        ))}
+                        {activeTasks.length > 5 && (
+                          <Link to="/tasks" className="hover:underline text-blue-500 ">
+                            More
+                          </Link>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col gap-[8px]">
+                        <div className="w-full bg-sky-400 font-primary text-2xl text-white p-4">
+                          Your Tasks
+                        </div>
+                        <div className="flex flex-col items-center p-4">
+                          <div className="font-primary text-lg font-light text-gray-400">
+                            No Tasks Yet
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </Menu>
               </Dropdown>
 
               <Link to="/tasks">
