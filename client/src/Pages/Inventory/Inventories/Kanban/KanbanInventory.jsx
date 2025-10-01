@@ -1,9 +1,8 @@
 import React from 'react';
-import { Alarm, Archive, LinkOff, LinkOutlined, Message, Person } from '@mui/icons-material';
-import { Avatar, Link, Tooltip } from '@mui/material';
+import { Archive, LinkOutlined } from '@mui/icons-material';
+import { Avatar, Tooltip } from '@mui/material';
 import { Draggable } from 'react-beautiful-dnd';
 import { person1 } from '../../../../assets';
-import { Check2Square } from 'react-bootstrap-icons';
 import { updateInventory } from '../../../../redux/action/inventory'
 import { format } from 'timeago.js'
 import { rootURL } from '../../../../constant';
@@ -68,10 +67,14 @@ const KanbanInventory = ({ inventory, index, }) => {
           <div className="flex justify-between items-center ">
             <div className="flex justify-start items-center gap-[8px] ">
               <Tooltip placement='top' title={inventory?.isArchived ? 'Un Archive' : 'Archive'} >
-                <Archive onClick={() => inventory.isArchived ? handleUnArchive() : handleArchive()} style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
+                <span>
+                  <Archive onClick={() => inventory.isArchived ? handleUnArchive() : handleArchive()} style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
+                </span>
               </Tooltip>
               <Tooltip placement='top' title='URL' >
-                <LinkOutlined onClick={handleCopyLink} style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
+                <span>
+                  <LinkOutlined onClick={handleCopyLink} style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
+                </span>
               </Tooltip>
             </div>
 
@@ -79,10 +82,7 @@ const KanbanInventory = ({ inventory, index, }) => {
               <Avatar src={person1} style={{ width: '2rem', height: '2rem' }} className=' ' />
             </div>
           </div>
-
-
           {provided.placeholder}
-
         </div>
       )}
     </Draggable>

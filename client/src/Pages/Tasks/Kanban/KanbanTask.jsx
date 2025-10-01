@@ -1,6 +1,6 @@
 import React from 'react';
-import { Alarm, Archive, LinkOff, LinkOutlined, Message, Person } from '@mui/icons-material';
-import { Avatar, Link, Tooltip } from '@mui/material';
+import { Archive, LinkOutlined, Person } from '@mui/icons-material';
+import { Avatar, Tooltip } from '@mui/material';
 import { Draggable } from 'react-beautiful-dnd';
 import { person1 } from '../../../assets';
 import { Check2Square } from 'react-bootstrap-icons';
@@ -8,7 +8,6 @@ import { updateTask } from '../../../redux/action/task'
 import { format } from 'timeago.js'
 import { rootURL } from '../../../constant';
 import { useDispatch } from 'react-redux';
-
 
 const Task = ({ task, index, }) => {
 
@@ -63,17 +62,25 @@ const Task = ({ task, index, }) => {
           <div className="flex justify-between items-center ">
             <div className="flex justify-start items-center gap-[8px] ">
               <Tooltip placement='top' title='You created this task' >
-                <Person style={{ fontSize: '18px' }} className='cursor-pointer rounded-full p-[2px] bg-blue-500 text-white ' />
-              </Tooltip>
-              <Tooltip placement='top' title={task?.isArchived ? 'Un Archive' : 'Archive'} >
+                <span>
+                  <Person style={{ fontSize: '18px' }} className='cursor-pointer rounded-full p-[2px] bg-blue-500 text-white ' />
+              </span>
+            </Tooltip>
+            <Tooltip placement='top' title={task?.isArchived ? 'Un Archive' : 'Archive'} >
+              <span>
                 <Archive onClick={() => task.isArchived ? handleUnArchive() : handleArchive()} style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
-              </Tooltip>
-              <Tooltip placement='top' title='URL' >
+              </span>
+            </Tooltip>
+            <Tooltip placement='top' title='URL' >
+              <span>
                 <LinkOutlined onClick={handleCopyLink} style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
-              </Tooltip>
-              <Tooltip placement='top' title='Check' >
+              </span>
+            </Tooltip>
+            <Tooltip placement='top' title='Check' >
+              <span>
                 <Check2Square style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
-              </Tooltip>
+              </span>
+            </Tooltip>
             </div>
 
             <div className="">

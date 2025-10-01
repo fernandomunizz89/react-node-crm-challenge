@@ -1,4 +1,3 @@
-import { Close } from "@mui/icons-material";
 import {
   Dialog,
   DialogActions,
@@ -7,13 +6,10 @@ import {
   TextField,
   Slide,
 } from "@mui/material";
-import { useEffect, useState } from "react";
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { updateLead } from "../../../redux/action/lead";
 import { PiXLight } from "react-icons/pi";
 import { Loader } from "../../../utils";
-import { rejectRefundApproval } from "../../../redux/action/approval";
 import { acceptRefund, rejectRefund } from "../../../redux/action/refund";
 
 
@@ -29,9 +25,6 @@ const EnterPassword = ({ open, setOpen, type, refund }) => {
 
   ////////////////////////////////////// STATES  /////////////////////////////////////
   const [password, setPassword] = useState('');
-
-  ////////////////////////////////////// USE EFFECTS  /////////////////////////////////////
-
 
   ////////////////////////////////////// FUNCTIONS  /////////////////////////////////////
   const handleApprove = () => {
@@ -64,7 +57,7 @@ const EnterPassword = ({ open, setOpen, type, refund }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={() => setOpen(false)}
-        fullWidth="xs"
+        fullWidth
         maxWidth="xs"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -81,18 +74,20 @@ const EnterPassword = ({ open, setOpen, type, refund }) => {
           <DialogContent>
             <div className="flex flex-col gap-2 p-3 text-gray-500 font-primary">
               <table className="w-full">
-                <tr>
-                  <td className="pb-4 text-lg">Password </td>
-                  <td className="pb-4 w-64">
-                    <TextField
-                      onChange={(e) => setPassword(e.target.value)}
-                      value={password}
-                      type="text"
-                      size="small"
-                      fullWidth
-                    />
-                  </td>
-                </tr>
+                <tbody>
+                  <tr>
+                    <td className="pb-4 text-lg">Password </td>
+                    <td className="pb-4 w-64">
+                      <TextField
+                        onChange={(e) => setPassword(e.target.value)}
+                        value={password}
+                        type="text"
+                        size="small"
+                        fullWidth
+                      />
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </DialogContent>

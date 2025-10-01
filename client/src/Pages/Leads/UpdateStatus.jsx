@@ -1,15 +1,11 @@
-import { Close } from "@mui/icons-material";
 import {
-  Autocomplete,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
   Slide,
-  TextField,
 } from "@mui/material";
-import { useEffect, useState } from "react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { updateLead } from "../../redux/action/lead";
 import { PiXLight } from "react-icons/pi";
@@ -60,7 +56,7 @@ const UpateStatusModal = ({ open, setOpen }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={() => setOpen(false)}
-        fullWidth="xs"
+        fullWidth
         maxWidth="xs"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -77,23 +73,25 @@ const UpateStatusModal = ({ open, setOpen }) => {
           <DialogContent>
             <div className="flex flex-col gap-2 p-3 text-gray-500 font-primary">
               <table className="w-full">
-                <tr>
-                  <td className="pb-4 text-lg">Status </td>
-                  <td className="pb-4 w-64">
-                    <CFormSelect
-                      value={status}
-                      onChange={(e) => setStatus(e.target.value)}
-                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
-                    >
-                      <option value={""}>None</option>
-                      {statuses.map((item, key) => (
-                        <option key={key} value={item.value}>
-                          {item.name}
-                        </option>
-                      ))}
-                    </CFormSelect>
-                  </td>
-                </tr>
+                <tbody>
+                  <tr>
+                    <td className="pb-4 text-lg">Status </td>
+                    <td className="pb-4 w-64">
+                      <CFormSelect
+                        value={status}
+                        onChange={(e) => setStatus(e.target.value)}
+                        className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                      >
+                        <option value={""}>None</option>
+                        {statuses.map((item, key) => (
+                          <option key={key} value={item.value}>
+                            {item.name}
+                          </option>
+                        ))}
+                      </CFormSelect>
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </DialogContent>

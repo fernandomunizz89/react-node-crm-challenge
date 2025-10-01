@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Add, Close } from "@mui/icons-material";
 import { Path } from "../../utils";
 import { Chip, FormControl, Input, InputAdornment, Tooltip } from "@mui/material";
@@ -7,9 +7,8 @@ import { PiMagnifyingGlass } from "react-icons/pi";
 import { FiFilter } from "react-icons/fi";
 import CreateUser from "./CreateEmployee";
 import Filter from "./Filter";
-import { searchUserReducer } from "../../redux/reducer/user";
 
-const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
+const Topbar = ({ setIsFiltered, isFiltered }) => {
 
   ///////////////////////////////////////// VARIABLES ///////////////////////////////////////////////////
   const { pathname } = useLocation();
@@ -38,9 +37,6 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
   }, [open]);
 
   ///////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////
-  const handleSearch = (searchTerm) => {
-    dispatch(searchUserReducer(searchTerm));
-  }
   const handleToggleFilters = () => {
     setOpenFilters((pre) => !pre);
   };
@@ -110,7 +106,7 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
               <FormControl>
                 <Input
                   name="search"
-                  fullWidth="true"
+                  fullWidth
                   placeholder="Search Clients"
                   startAdornment={
                     <InputAdornment position="start">

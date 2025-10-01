@@ -23,7 +23,7 @@ const ViewAttachments = ({ open, setOpen, leadId }) => {
 
   return (
     <div>
-      <Dialog open={open} onClose={handleClose} fullWidth="sm" maxWidth="md">
+      <Dialog open={open} onClose={handleClose} fullWidth maxWidth="md">
         <DialogTitle id="alert-dialog-title">
           <div className="font-primary text-sky-500">View Attachments</div>
         </DialogTitle>

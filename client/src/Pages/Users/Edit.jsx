@@ -1,22 +1,12 @@
-import { Close } from "@mui/icons-material";
-import { Autocomplete, IconButton, MenuItem, Modal, Select, TextField } from "@mui/material";
-import { useEffect, useState } from "react";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { TextField } from "@mui/material";
 import { updateUser } from "../../redux/action/user";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  PiHandCoins,
-  PiHouseLine,
-  PiImage,
-  PiImages,
-  PiMapPinLine,
   PiNotepad,
-  PiRuler,
   PiXLight,
 } from "react-icons/pi";
 import { Divider, Dialog, DialogContent, DialogTitle, Slide, DialogActions } from "@mui/material";
-import { pakistanCities } from "../../constant";
-import { CFormSelect } from "@coreui/react";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -25,7 +15,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 const EditModal = ({ open, setOpen }) => {
   /////////////////////////////////////// VARIABLES ///////////////////////////////////////
   const dispatch = useDispatch();
-  const { currentEmployee, isFetching, error } = useSelector((state) => state.user);
+  const { currentEmployee, isFetching } = useSelector((state) => state.user);
   const initialEmployeeState = {
     firstName: "",
     lastName: "",
@@ -35,17 +25,19 @@ const EditModal = ({ open, setOpen }) => {
   };
 
   /////////////////////////////////////// STATES ///////////////////////////////////////
-  const [employeeData, setEmployeeData] = useState(currentEmployee);
+  const [employeeData, setEmployeeData] = useState(currentEmployee || initialEmployeeState);
+
   /////////////////////////////////////// USE EFFECT ///////////////////////////////////////
   useEffect(() => {
-    setEmployeeData(currentEmployee);
+    if (currentEmployee) {
+      setEmployeeData(currentEmployee);
+    }
   }, [currentEmployee]);
 
   /////////////////////////////////////// FUNCTIONS ///////////////////////////////////////
   const handleSubmit = (e) => {
     e.preventDefault();
     dispatch(updateUser(currentEmployee._id, employeeData, employeeData?.role));
-    setEmployeeData(initialEmployeeState);
     setOpen(false);
   };
 
@@ -64,7 +56,7 @@ const EditModal = ({ open, setOpen }) => {
       TransitionComponent={Transition}
       keepMounted
       onClose={handleClose}
-      fullWidth="sm"
+      fullWidth
       maxWidth="sm"
       aria-describedby="alert-dialog-slide-description">
       <DialogTitle className="flex items-center justify-between">
@@ -81,63 +73,65 @@ const EditModal = ({ open, setOpen }) => {
           </div>
           <Divider />
           <table className="mt-4">
-            <tr>
-              <td className="pb-4 text-lg">First Name </td>
-              <td className="pb-4">
-                <TextField
-                  size="small"
-                  fullWidth
-                  value={employeeData?.firstName}
-                  onChange={(e) => handleInputChange("firstName", e.target.value)}
-                />
-              </td>
-            </tr>
-            <tr>
-              <td className="pb-4 text-lg">Last Name </td>
-              <td className="pb-4">
-                <TextField
-                  size="small"
-                  fullWidth
-                  value={employeeData?.lastName}
-                  onChange={(e) => handleInputChange("lastName", e.target.value)}
-                />
-              </td>
-            </tr>
-            <tr>
-                <td className="pb-4 text-lg">Email </td>
+            <tbody>
+              <tr>
+                <td className="pb-4 text-lg">First Name </td>
                 <td className="pb-4">
                   <TextField
                     size="small"
                     fullWidth
-                    placeholder="Optional"
-                    value={employeeData?.email}
-                    onChange={(e) => handleChange('email', e.target.value)}
+                    value={employeeData?.firstName || ""}
+                    onChange={(e) => handleInputChange("firstName", e.target.value)}
                   />
                 </td>
               </tr>
-            <tr>
-              <td className="pb-4 text-lg">User Name </td>
-              <td className="pb-4">
-                <TextField
-                  size="small"
-                  fullWidth
-                  value={employeeData?.username}
-                  onChange={(e) => handleInputChange("username", e.target.value)}
-                />
-              </td>
-            </tr>
-            <tr>
-              <td className="flex items-start pt-2 text-lg">Phone </td>
-              <td className="pb-4">
-                <TextField
-                  type="number"
-                  size="small"
-                  value={employeeData?.phone}
-                  onChange={(e) => handleInputChange("phone", e.target.value)}
-                  fullWidth
-                />
-              </td>
-            </tr>
+              <tr>
+                <td className="pb-4 text-lg">Last Name </td>
+                <td className="pb-4">
+                  <TextField
+                    size="small"
+                    fullWidth
+                    value={employeeData?.lastName || ""}
+                    onChange={(e) => handleInputChange("lastName", e.target.value)}
+                  />
+                </td>
+              </tr>
+              <tr>
+                  <td className="pb-4 text-lg">Email </td>
+                  <td className="pb-4">
+                    <TextField
+                      size="small"
+                      fullWidth
+                      placeholder="Optional"
+                      value={employeeData?.email || ""}
+                      onChange={(e) => handleInputChange('email', e.target.value)}
+                    />
+                  </td>
+                </tr>
+              <tr>
+                <td className="pb-4 text-lg">User Name </td>
+                <td className="pb-4">
+                  <TextField
+                    size="small"
+                    fullWidth
+                    value={employeeData?.username || ""}
+                    onChange={(e) => handleInputChange("username", e.target.value)}
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td className="flex items-start pt-2 text-lg">Phone </td>
+                <td className="pb-4">
+                  <TextField
+                    type="number"
+                    size="small"
+                    value={employeeData?.phone || ""}
+                    onChange={(e) => handleInputChange("phone", e.target.value)}
+                    fullWidth
+                  />
+                </td>
+              </tr>
+            </tbody>
           </table>
         </div>
       </DialogContent>

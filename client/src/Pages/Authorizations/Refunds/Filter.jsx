@@ -1,8 +1,6 @@
 import React, { useState } from "react";
-import { Drawer, Button, TextField, Autocomplete, Select, MenuItem } from "@mui/material";
-import { Close } from "@mui/icons-material";
+import { Drawer, TextField, Select, MenuItem } from "@mui/material";
 import { useDispatch } from "react-redux";
-import { FiFilter } from "react-icons/fi";
 import { PiFunnelLight, PiXLight } from "react-icons/pi";
 import { filterRefundReducer } from "../../../redux/reducer/refund";
 
@@ -12,8 +10,6 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
   const initialFilterState = { branch: '', status: '' }
   //////////////////////////////// STATES ///////////////////////////////////////////////////
   const [filters, setFilters] = useState(initialFilterState)
-
-  //////////////////////////////// USE EFFECTS ///////////////////////////////////////////////////
 
   //////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////
   const handleFilter = () => {
@@ -25,8 +21,6 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
   const handleChange = (field, value) => {
     setFilters(pre => ({ ...pre, [field]: value }))
   }
-
-
 
   return (
     <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
@@ -43,32 +37,34 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
         <div className="flex flex-col justify-between">
           <div className="p-4 flex flex-col gap-4 ">
             <table>
-              <tr>
-                <td className="w-24 pt-4">Branch : </td>
-                <td className="pt-4">
-                  <TextField
-                    onChange={(e) => handleChange('branch', e.target.value)}
-                    size="small"
-                    fullWidth
-                    type="text"
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="w-24 pt-4">Status : </td>
-                <td className="pt-4">
-                  <Select
-                    onChange={(e) => handleChange('status', e.target.value)}
-                    type="text"
-                    size="small"
-                    fullWidth
-                  >
-                    <MenuItem value="accepted">Accepted</MenuItem>
-                    <MenuItem value="underProcess">Under Process</MenuItem>
-                    <MenuItem value="rejected">Rejected</MenuItem>
-                  </Select>
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="w-24 pt-4">Branch : </td>
+                  <td className="pt-4">
+                    <TextField
+                      onChange={(e) => handleChange('branch', e.target.value)}
+                      size="small"
+                      fullWidth
+                      type="text"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="w-24 pt-4">Status : </td>
+                  <td className="pt-4">
+                    <Select
+                      onChange={(e) => handleChange('status', e.target.value)}
+                      type="text"
+                      size="small"
+                      fullWidth
+                    >
+                      <MenuItem value="accepted">Accepted</MenuItem>
+                      <MenuItem value="underProcess">Under Process</MenuItem>
+                      <MenuItem value="rejected">Rejected</MenuItem>
+                    </Select>
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
           <div className="flex gap-4 justify-end p-4">

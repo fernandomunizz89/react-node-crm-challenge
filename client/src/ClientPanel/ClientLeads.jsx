@@ -1,7 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Tooltip } from "@mui/material";
 import { DataGrid } from "@mui/x-data-grid";
-import { useState } from "react";
 import { Loader } from "../utils";
 import Snackbar from "@mui/material/Snackbar";
 import { IoOpenOutline } from "react-icons/io5";
@@ -9,7 +8,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { getLeadByPhone } from "../redux/action/lead";
 import { format } from "timeago.js";
 import ViewAttachments from "./ViewAttachments";
-import { Empty } from "../Components";
 
 const ClientLeads = () => {
   /////////////////////////////////////////////////////////////////// VARIABLES ///////////////////////////////////////////////////////////////////
@@ -106,7 +104,6 @@ const ClientLeads = () => {
   ];
 
   /////////////////////////////////////////////////////////////////// STATES ///////////////////////////////////////////////////////////////////
-  const [searchValue, setSearchValue] = useState("");
   const [selectedLeadId, setSelectedLeadId] = useState(null);
   const [openAttachments, setOpenAttachments] = useState(false);
   const [state, setState] = React.useState({
@@ -114,7 +111,7 @@ const ClientLeads = () => {
     vertical: "bottom",
     horizontal: "right",
   });
-  const { vertical, horizontal, open } = state;
+  const { vertical, horizontal } = state;
 
   /////////////////////////////////////////////////////////////////// USE EFFECTS ///////////////////////////////////////////////////////////////
   useEffect(() => {
@@ -161,10 +158,6 @@ const ClientLeads = () => {
           <div className="w-full h-[11rem] flex justify-center items-center ">
             <Loader />
           </div>
-          // :
-          // leads?.length === 0 ? (
-          //   <Empty title='No leads found.' />
-          // )
           :
           (
             <div className="flex flex-col gap-[8px]">

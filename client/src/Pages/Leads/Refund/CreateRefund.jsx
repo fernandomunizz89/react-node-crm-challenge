@@ -68,7 +68,7 @@ const CreateRefund = ({ open, setOpen, scroll }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="md"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -85,87 +85,89 @@ const CreateRefund = ({ open, setOpen, scroll }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg flex mt-1 items-start">Branch </td>
-                <td className="pb-4">
-                  <TextField
-                    value={refundData.branch}
-                    onChange={handleChange}
-                    type="text"
-                    name="branch"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="flex flex-col justify-start mt-1 text-lg">Amount </td>
-                <td className="pb-4">
-                  <TextField
-                    value={refundData.amount}
-                    onChange={handleChange}
-                    type="number"
-                    name="amount"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Customer Name </td>
-                <td className="pb-4">
-                  <TextField
-                    disabled={lead?.client}
-                    value={refundData.clientName}
-                    onChange={handleChange}
-                    type="text"
-                    name="clientName"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="flex flex-col justify-start mt-1 text-lg">Customer CNIC </td>
-                <td className="pb-4">
-                  <TextField
-                    value={refundData.CNIC}
-                    onChange={handleChange}
-                    type="text"
-                    name="CNIC"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="flex flex-col justify-start mt-1 text-lg">Phone Number </td>
-                <td className="pb-4">
-                  <TextField
-                    value={refundData.phone}
-                    onChange={handleChange}
-                    type="number"
-                    name="phone"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="flex flex-col justify-start mt-1 text-lg">Reason </td>
-                <td className="pb-4">
-                  <TextField
-                    type="text"
-                    name="reason"
-                    onChange={handleChange}
-                    value={refundData.reason}
-                    multiline
-                    rows={5}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg flex mt-1 items-start">Branch </td>
+                  <td className="pb-4">
+                    <TextField
+                      value={refundData.branch}
+                      onChange={handleChange}
+                      type="text"
+                      name="branch"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="flex flex-col justify-start mt-1 text-lg">Amount </td>
+                  <td className="pb-4">
+                    <TextField
+                      value={refundData.amount}
+                      onChange={handleChange}
+                      type="number"
+                      name="amount"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Customer Name </td>
+                  <td className="pb-4">
+                    <TextField
+                      disabled={lead?.client}
+                      value={refundData.clientName}
+                      onChange={handleChange}
+                      type="text"
+                      name="clientName"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="flex flex-col justify-start mt-1 text-lg">Customer CNIC </td>
+                  <td className="pb-4">
+                    <TextField
+                      value={refundData.CNIC}
+                      onChange={handleChange}
+                      type="text"
+                      name="CNIC"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="flex flex-col justify-start mt-1 text-lg">Phone Number </td>
+                  <td className="pb-4">
+                    <TextField
+                      value={refundData.phone}
+                      onChange={handleChange}
+                      type="number"
+                      name="phone"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="flex flex-col justify-start mt-1 text-lg">Reason </td>
+                  <td className="pb-4">
+                    <TextField
+                      type="text"
+                      name="reason"
+                      onChange={handleChange}
+                      value={refundData.reason}
+                      multiline
+                      rows={5}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

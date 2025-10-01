@@ -19,12 +19,9 @@ import { CiEdit } from "react-icons/ci";
 import { PiDotsThreeOutlineThin, PiTrashLight } from "react-icons/pi";
 import { IoOpenOutline } from "react-icons/io5";
 import { Dropdown, Menu, MenuButton, MenuItem, menuItemClasses } from "@mui/base";
-import Lead from "./Lead";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Attachments from "./Attachments/Attachments";
 import moment from "moment";
-import { getProjectReducer } from "../../redux/reducer/project";
-import { getProject } from "../../redux/action/project";
 
 const blue = {
   100: "#DAECFF",
@@ -100,9 +97,7 @@ function Leads({ type, showSidebar }) {
   ////////////////////////////////////// VARIABLES //////////////////////////////
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { leads, allLeads, isFetching, error } = useSelector((state) => state.lead);
-  console.log('leads', leads)
-  const { currentProject } = useSelector((state) => state.project);
+  const { leads, allLeads, isFetching} = useSelector((state) => state.lead);
   const archivedLeads = leads.filter((lead) => lead.isArchived);
   const unarchivedLeads = leads.filter((lead) => !lead.isArchived);
   const { loggedUser } = useSelector((state) => state.user);
@@ -223,11 +218,12 @@ function Leads({ type, showSidebar }) {
         <div className="flex gap-[10px] items-center transition-all">
           {loggedUser?.role != "employee" && (
             <Tooltip placement="top" title="Delete">
-              {" "}
-              <PiTrashLight
-                onClick={() => handleOpenDeleteModal(params.row?._id)}
-                className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
-              />
+              <span>
+                <PiTrashLight
+                  onClick={() => handleOpenDeleteModal(params.row?._id)}
+                  className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
+                />
+              </span>
             </Tooltip>
           )}
           <Tooltip placement="top" title="View">
@@ -236,11 +232,12 @@ function Leads({ type, showSidebar }) {
             </div>
           </Tooltip>
           <Tooltip placement="top" title="Edit">
-            {" "}
-            <CiEdit
-              onClick={() => handleOpenEditModal(params.row)}
-              className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
-            />
+            <span>
+              <CiEdit
+                onClick={() => handleOpenEditModal(params.row)}
+                className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
+              />
+            </span>
           </Tooltip>
 
           <Dropdown>
@@ -282,7 +279,7 @@ function Leads({ type, showSidebar }) {
       ),
     },
   ];
-  const filteredColumns = () => { }
+
   let modifiedColumns = columns;
   if (role == "employee" && type == "all") {
     modifiedColumns = modifiedColumns.filter((column) => column.field != "allocatedTo");
@@ -303,6 +300,7 @@ function Leads({ type, showSidebar }) {
     showEmployeeLeads: false,
     showArchivedLeads: false,
   });
+
   ////////////////////////////////////// USE EFFECTS //////////////////////////////
   useEffect(() => {
     loggedUser.role == 'employee'
@@ -317,7 +315,6 @@ function Leads({ type, showSidebar }) {
       dispatch(getLeadsReducer(allLeads));
     }
   }, [isFiltered]);
-
 
   ////////////////////////////////////// FUNCTION //////////////////////////////
   const handleOpenAttachmentModal = (leadId) => {

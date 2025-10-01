@@ -3,7 +3,6 @@ import * as api from '../api'
 import { start, end, error, getProjectReducer, getProjectsReducer, createProjectReducer, updateProjectReducer, deleteProjectReducer, } from '../reducer/project'
 import { getUsersReducer } from '../reducer/user'
 
-
 export const getProject = (projectId) => async (dispatch) => {
     try {
         dispatch(start())
@@ -21,7 +20,6 @@ export const getProjects = () => async (dispatch) => {
         dispatch(start())
         const { data } = await api.getProjects()
         dispatch(getProjectsReducer(data.result))
-        console.log(data.result)
         dispatch(end())
     } catch (err) {
         const message = err?.response?.data?.message || err?.message || "Something went wrong"

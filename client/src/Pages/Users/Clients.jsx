@@ -2,14 +2,10 @@ import React, { useEffect, useState } from "react";
 import Topbar from "./Topbar";
 import { Table } from "../../Components";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
 import { getClients, getEmployeeClients } from "../../redux/action/user";
-import { getClientsReducer, getUserReducer } from "../../redux/reducer/user";
 import { Tooltip, styled } from "@mui/material";
-import { PiDotsThreeOutlineThin, PiTrashLight } from "react-icons/pi";
-import { IoOpenOutline } from "react-icons/io5";
-import { CiEdit } from "react-icons/ci";
-import { Dropdown, Menu, MenuButton, MenuItem, menuItemClasses } from "@mui/base";
+import { PiTrashLight } from "react-icons/pi";
+import { MenuItem, menuItemClasses } from "@mui/base";
 import Filter from "./Filter";
 import User from "./User";
 import DeleteClient from "./Delete";
@@ -53,34 +49,6 @@ const StyledListbox = styled("ul")(
       color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
       box-shadow: 0px 4px 30px ${theme.palette.mode === "dark" ? grey[900] : grey[200]};
       z-index: 1;
-      `
-);
-
-const StyledMenuItem = styled(MenuItem)(
-  ({ theme }) => `
-      list-style: none;
-      padding: 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      user-select: none;
-      &:last-of-type {
-        border-bottom: none;
-      }
-    
-      &.${menuItemClasses.focusVisible} {
-        outline: 3px solid ${theme.palette.mode === "dark" ? blue[600] : blue[200]};
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
-        color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      }
-    
-      &.${menuItemClasses.disabled} {
-        color: ${theme.palette.mode === "dark" ? grey[700] : grey[400]};
-      }
-    
-      &:hover:not(.${menuItemClasses.disabled}) {
-        background-color: ${theme.palette.mode === "dark" ? grey[800] : grey[100]};
-        color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      }
       `
 );
 
@@ -142,11 +110,12 @@ const Clients = () => {
           {
             loggedUser?.role != 'employee' &&
             <Tooltip placement="top" title="Delete" arrow>
-              {" "}
-              <PiTrashLight
-                onClick={() => handleOpenDeleteModal(params.row._id)}
-                className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
-              />
+              <span>
+                <PiTrashLight
+                  onClick={() => handleOpenDeleteModal(params.row._id)}
+                  className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
+                />
+              </span>
             </Tooltip>
           }
         </div>
@@ -155,10 +124,9 @@ const Clients = () => {
   ];
 
   ////////////////////////////////////// STATES ////////////////////////////////////////
-  const [openEditModal, setOpenEditModal] = useState(false);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState("");
-  const [openFilters, setOpenFilters] = useState("");
+  const [openFilters, setOpenFilters] = useState(false);
   const [openUser, setOpenUser] = useState(false);
 
   ////////////////////////////////////// USE EFFECTS ////////////////////////////////////
@@ -171,13 +139,6 @@ const Clients = () => {
   }, []);
 
   ////////////////////////////////////// FUNCTIONS //////////////////////////////////////////
-  const handleClickOpen = () => {
-    setOpenUser(true);
-  };
-  const handleOpenEditModal = (employee) => {
-    dispatch(getUserReducer(employee));
-    setOpenEditModal(true);
-  };
   const handleOpenDeleteModal = (userId) => {
     setSelectedUserId(userId);
     setOpenDeleteModal(true);

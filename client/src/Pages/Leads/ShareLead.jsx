@@ -1,9 +1,7 @@
-import { Close } from "@mui/icons-material";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { shareLead, } from "../../redux/action/lead";
-import { getEmployees } from "../../redux/action/user";
 import {
   Dialog,
   DialogActions,
@@ -28,7 +26,6 @@ const ShiftLead = ({ open, setOpen }) => {
   const employeeNames = employees
   .filter((employee) => employee.username != null && employee.username != undefined)
   .filter((employee) => {
-    // Check if employee._id does not match any currentLead?.allocatedTo._id
     return currentLead?.allocatedTo.every((allocatedTo) => allocatedTo._id != employee._id);
   })
   .map(({ _id, username }) => ({ _id, username }));
@@ -37,12 +34,6 @@ const ShiftLead = ({ open, setOpen }) => {
   ////////////////////////////////////// STATES  /////////////////////////////////////
   const [shareWith, setShareWith] = useState('');
 
-  ////////////////////////////////////// USE EFFECTS  /////////////////////////////////////
-  useEffect(() => {
-    if (employees.length === 0) {
-      // dispatch(getEmployees());
-    }
-  }, []);
 
   ////////////////////////////////////// FUNCTIONS  /////////////////////////////////////
   const handleSubmit = (e) => {
@@ -62,7 +53,7 @@ const ShiftLead = ({ open, setOpen }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={() => setOpen(false)}
-        fullWidth="xs"
+        fullWidth
         maxWidth="xs"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -79,18 +70,20 @@ const ShiftLead = ({ open, setOpen }) => {
           <DialogContent>
             <div className="flex flex-col gap-2 p-3 text-gray-500 font-primary">
               <table className="w-full">
-                <tr>
-                  <td className="pb-4 text-lg">Share with</td>
-                  <td className="pb-4 w-64">
-                    <Select name='allocatedTo' value={shareWith} onChange={handleChange} type="text" size="small" fullWidth>
-                      {employeeNames.map((employee, index) => (
-                        <MenuItem value={employee?._id} key={index}>
-                          {employee?.username}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </td>
-                </tr>
+                <tbody>
+                  <tr>
+                    <td className="pb-4 text-lg">Share with</td>
+                    <td className="pb-4 w-64">
+                      <Select name='allocatedTo' value={shareWith} onChange={handleChange} type="text" size="small" fullWidth>
+                        {employeeNames.map((employee, index) => (
+                          <MenuItem value={employee?._id} key={index}>
+                            {employee?.username}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </DialogContent>
@@ -111,33 +104,6 @@ const ShiftLead = ({ open, setOpen }) => {
         </DialogActions>
       </Dialog>
     </div>
-    // <Modal open={open} onClose={() => setOpen(false)} className='w-screen h-screen flex justify-center items-center ' >
-
-    //     <div className='w-[14rem] h-fit overflow-y-scroll overflow-x-hidden bg-white rounded-[4px] ' >
-
-    //         <div className="bg-neutral-800 p-[8px] text-white flex justify-between items-center sticky top-0 ">
-    //             <h2 className='font-bold text-[20px] ' >Shift Lead</h2>
-    //             <IconButton onClick={() => setOpen(false)} ><Close className='text-white' /></IconButton>
-    //         </div>
-
-    //         <form onSubmit={handleSubmit} className='w-full p-[10px] flex flex-col gap-[10px] ' >
-    //             <select className='w-full min-h-[40px] text-gray-500 border-[1px] border-gray-400 py-[4px] px-[8px] rounded-[4px] ' name='allocatedTo' value={allocatedTo} onChange={handleChange} >
-    //                 {
-    //                     employeeNames.map((employee, index) => (
-    //                         <option value={employee?._id} key={index} >{employee?.username}</option>
-    //                     ))
-    //                 }
-    //             </select>
-    //             <div className="w-full flex justify-end items-center">
-    //                 <button type='submit' className='w-fit text-gray-900 bg-gray-200 border-[1px] border-gray-800 px-[20px] py-[4px] rounded-[4px] cursor-pointer ' >
-    //                     {isFetching ? 'Shifting...' : 'Shift'}
-    //                 </button>
-    //             </div>
-    //         </form>
-
-    //     </div>
-
-    // </Modal>
   );
 };
 

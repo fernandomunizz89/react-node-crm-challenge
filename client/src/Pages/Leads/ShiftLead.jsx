@@ -1,4 +1,3 @@
-import { Close } from "@mui/icons-material";
 import { useEffect, useState } from "react";
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -24,11 +23,7 @@ const ShiftLead = ({ open, setOpen, from }) => {
   ////////////////////////////////////// VARIABLES  /////////////////////////////////////
   const dispatch = useDispatch();
   const { currentLead, isFetching } = useSelector((state) => state.lead);
-  const { employees, loggedUser } = useSelector((state) => state.user);
-  const employeeNames = employees
-  .filter((employee) => employee.username != null && employee.username != undefined)
-  .filter((employee) => employee._id != loggedUser._id) // Filter out employees with matching _id
-  .map(({ _id, username }) => ({ _id, username }));
+  const { employees } = useSelector((state) => state.user);
   
   ////////////////////////////////////// STATES  /////////////////////////////////////
   const [shiftTo, setShiftTo] = useState('');
@@ -58,7 +53,7 @@ const ShiftLead = ({ open, setOpen, from }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={() => setOpen(false)}
-        fullWidth="xs"
+        fullWidth
         maxWidth="xs"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -75,18 +70,20 @@ const ShiftLead = ({ open, setOpen, from }) => {
           <DialogContent>
             <div className="flex flex-col gap-2 p-3 text-gray-500 font-primary">
               <table className="w-full">
-                <tr>
-                  <td className="pb-4 text-lg">Shift to </td>
-                  <td className="pb-4 w-64">
-                    <Select name='allocatedTo' value={shiftTo} onChange={handleChange} type="text" size="small" fullWidth>
-                      {employees.map((employee, index) => (
-                        <MenuItem value={employee?._id} key={index}>
-                          {employee?.username}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </td>
-                </tr>
+                <tbody>
+                  <tr>
+                    <td className="pb-4 text-lg">Shift to </td>
+                    <td className="pb-4 w-64">
+                      <Select name='allocatedTo' value={shiftTo} onChange={handleChange} type="text" size="small" fullWidth>
+                        {employees.map((employee, index) => (
+                          <MenuItem value={employee?._id} key={index}>
+                            {employee?.username}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </DialogContent>
@@ -107,33 +104,6 @@ const ShiftLead = ({ open, setOpen, from }) => {
         </DialogActions>
       </Dialog>
     </div>
-    // <Modal open={open} onClose={() => setOpen(false)} className='w-screen h-screen flex justify-center items-center ' >
-
-    //     <div className='w-[14rem] h-fit overflow-y-scroll overflow-x-hidden bg-white rounded-[4px] ' >
-
-    //         <div className="bg-neutral-800 p-[8px] text-white flex justify-between items-center sticky top-0 ">
-    //             <h2 className='font-bold text-[20px] ' >Shift Lead</h2>
-    //             <IconButton onClick={() => setOpen(false)} ><Close className='text-white' /></IconButton>
-    //         </div>
-
-    //         <form onSubmit={handleSubmit} className='w-full p-[10px] flex flex-col gap-[10px] ' >
-    //             <select className='w-full min-h-[40px] text-gray-500 border-[1px] border-gray-400 py-[4px] px-[8px] rounded-[4px] ' name='allocatedTo' value={allocatedTo} onChange={handleChange} >
-    //                 {
-    //                     employeeNames.map((employee, index) => (
-    //                         <option value={employee?._id} key={index} >{employee?.username}</option>
-    //                     ))
-    //                 }
-    //             </select>
-    //             <div className="w-full flex justify-end items-center">
-    //                 <button type='submit' className='w-fit text-gray-900 bg-gray-200 border-[1px] border-gray-800 px-[20px] py-[4px] rounded-[4px] cursor-pointer ' >
-    //                     {isFetching ? 'Shifting...' : 'Shift'}
-    //                 </button>
-    //             </div>
-    //         </form>
-
-    //     </div>
-
-    // </Modal>
   );
 };
 

@@ -1,5 +1,5 @@
 import { Avatar, Divider, IconButton, Tooltip } from "@mui/material";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Dropdown } from "@mui/base/Dropdown";
 import { Menu } from "@mui/base/Menu";
@@ -7,12 +7,10 @@ import { MenuItem, menuItemClasses } from "@mui/base/MenuItem";
 import { styled } from "@mui/system";
 import { MenuButton } from "@mui/base/MenuButton";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import React from "react";
 import { logout } from "../../redux/action/user";
 import {
   PiAlarm,
   PiBell,
-  PiGear,
   PiKeyLight,
   PiList,
   PiListChecks,
@@ -94,7 +92,7 @@ const StyledMenuItem = styled(MenuItem)(
     `
 );
 
-const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
+const Navbar = ({ setShowSidebar }) => {
   /////////////////////////////////////////// VARIABLES ////////////////////////////////////////////
   const { loggedUser } = useSelector((state) => state.user);
   const { notifications } = useSelector((state) => state.notification);
@@ -159,22 +157,17 @@ const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
               {
                 loggedUser.role != 'employee' &&
                 <Dropdown>
-                  <MenuButton>
-                    <Tooltip title="Notifications" arrow placement="bottom">
-                      <IconButton
-                        className="h-fit hover:text-sky-400 inline-block relative"
-                        size="small"
-                        aria-label="menu">
-                        <PiBell
-                          className={`text-[25px] animate-none ${notifications.length > 0 ? "text-sky-400" : ""
-                            }`}
-                        />
-                        {notifications.length > 0 && (
-                          <span className="animate-ping absolute top-1.5 right-2 block h-1 w-1 rounded-full ring-2 ring-sky-400 bg-sky-600"></span>
-                        )}
-                      </IconButton>
-                    </Tooltip>
-                  </MenuButton>
+                  <Tooltip title="Notifications" arrow placement="bottom">
+                    <MenuButton className="h-fit inline-flex items-center justify-center p-1 rounded-full transition-colors duration-200 hover:bg-gray-100 hover:text-sky-400 relative text-gray-500">
+                      <PiBell
+                        className={`text-[25px] animate-none ${notifications.length > 0 ? "text-sky-400" : ""
+                          }`}
+                      />
+                      {notifications.length > 0 && (
+                        <span className="animate-ping absolute top-1.5 right-2 block h-1 w-1 rounded-full ring-2 ring-sky-400 bg-sky-600"></span>
+                      )}
+                    </MenuButton>
+                  </Tooltip>
                   <Menu slots={{ listbox: StyledListbox }}>
                     {notifications.length > 0 ? (
                       <div className="flex flex-col gap-[8px]">
@@ -219,13 +212,11 @@ const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
               }
 
               <Dropdown>
-                <MenuButton>
                   <Tooltip title="Your Tasks" arrow placement="bottom">
-                    <IconButton className="h-fit hover:text-sky-400" size="small" aria-label="menu">
+                    <MenuButton className="h-fit inline-flex items-center justify-center p-1 rounded-full transition-colors duration-200 hover:bg-gray-100 hover:text-sky-400 text-gray-500">
                       <PiAlarm className="text-[25px] font-bold" />
-                    </IconButton>
+                    </MenuButton>
                   </Tooltip>
-                </MenuButton>
                 <Menu slots={{ listbox: StyledListbox }}>
                   {tasks.slice(0, 5).map((task, index) => (
                     <React.Fragment key={index}>
@@ -266,14 +257,14 @@ const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
             {/* profile */}
             <div className="flex items-center border-l-[1px] border-l-[#eeeff0] hover:bg-gray-100">
               <Dropdown>
-                <MenuButton>
-                  <Tooltip className="flex items-center" title="Profile" arrow placement="bottom">
-                    <Avatar className="m-3 cursor-pointer capitalize ">
-                      {loggedUser?.username[0]}
-                    </Avatar>
-                    <span className="capitalize pr-3">{loggedUser?.username}</span>
+                  <Tooltip title="Profile" arrow placement="bottom">
+                    <MenuButton className="flex items-center">
+                      <Avatar className="m-3 cursor-pointer capitalize ">
+                        {loggedUser?.username[0]}
+                      </Avatar>
+                      <span className="capitalize pr-3">{loggedUser?.username}</span>
+                    </MenuButton>
                   </Tooltip>
-                </MenuButton>
 
                 <Menu slots={{ listbox: StyledListbox }}>
                   <div className="p-2 flex justify-center items-center">

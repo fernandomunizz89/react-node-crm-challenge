@@ -67,19 +67,24 @@ const Lead = ({ lead, index }) => {
             <div className="flex justify-start items-center gap-[8px] ">
               <Tooltip placement='top' title='You created this lead' >
                 <Person style={{ fontSize: '18px' }} className='cursor-pointer rounded-full p-[2px] bg-blue-500 text-white ' />
-              </Tooltip>
+            </span>
+          </Tooltip>
               <Tooltip placement='top' title='Archived' >
                 <Archive style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
-              </Tooltip>
+            </span>
+          </Tooltip>
               <Tooltip placement='top' title='URL' >
                 <LinkOutlined style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
-              </Tooltip>
+            </span>
+          </Tooltip>
               <Tooltip placement='top' title='Message' >
                 <Message style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
-              </Tooltip>
+            </span>
+          </Tooltip>
               <Tooltip placement='top' title='Check' >
                 <Check2Square style={{ fontSize: '18px' }} className='cursor-pointer rounded-full ' />
-              </Tooltip>
+            </span>
+          </Tooltip>
             </div>
 
             <div className="">

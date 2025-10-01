@@ -1,8 +1,6 @@
-import { KeyboardArrowRight } from "@mui/icons-material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createCashbook } from "../../redux/action/cashbook";
-import { useNavigate } from "react-router-dom";
 import {
   Divider,
   Dialog,
@@ -11,11 +9,9 @@ import {
   Slide,
   DialogActions,
   TextField,
-  Autocomplete,
 } from "@mui/material";
 import { PiNotepad, PiXLight } from "react-icons/pi";
-import { getClients, getEmployees } from "../../redux/action/user";
-import cashbook from "../../redux/reducer/cashbook";
+import { getEmployees } from "../../redux/action/user";
 import { CFormSelect } from "@coreui/react";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -27,7 +23,7 @@ function CreateCashBook({ open, setOpen, scroll }) {
 
   const dispatch = useDispatch();
   const { currentLead: lead } = useSelector(state => state.lead)
-  const { employees, clients } = useSelector(state => state.user)
+  const { employees } = useSelector(state => state.user)
   const paymentTypes = [
     { name: 'Cash', value: 'cash' },
     { name: 'Cheque', value: 'cheque' },
@@ -48,12 +44,10 @@ function CreateCashBook({ open, setOpen, scroll }) {
   ///////////////////////////////////////////////// USE EFFECTS ///////////////////////////////////////////////////////
   useEffect(() => {
     dispatch(getEmployees())
-    dispatch(getClients())
   }, [open])
   useEffect(() => {
     setCashbookData({ ...cashbookData })
   }, [lead])
-
 
   ///////////////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////////
 
@@ -62,7 +56,6 @@ function CreateCashBook({ open, setOpen, scroll }) {
   };
 
   const handleSubmit = (e) => {
-    // clientName, top, remarks, amount, type, staff
     const { staff, clientName, remarks, top, amount, type } = cashbookData
     if (!staff || !clientName || !remarks || !top || !amount || !type) return alert("Make sure to provide all the fields")
 
@@ -83,7 +76,7 @@ function CreateCashBook({ open, setOpen, scroll }) {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="sm"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -100,89 +93,91 @@ function CreateCashBook({ open, setOpen, scroll }) {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Staff </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={cashbookData.staff}
-                    onChange={(e) => handleChange("staff", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value={""}>Select an Option</option>
-                    {employees.map((employee, key) => (
-                      <option key={key} value={employee.username}>
-                        {employee.username}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Customer Name </td>
-                <td className="pb-4">
-                  <TextField
-                    name="clientName"
-                    value={cashbookData.clientName}
-                    onChange={(e) => handleChange('clientName', e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Payment Type </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={cashbookData.top}
-                    onChange={(e) => handleChange("top", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
-                  >
-                    <option value={""}>Select an Option</option>
-                    {paymentTypes.map((top, key) => (
-                      <option key={key} value={top.value}>{top.name}</option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Amount </td>
-                <td className="pb-4">
-                  <TextField
-                    name="amount"
-                    type='number'
-                    value={cashbookData.amount}
-                    onChange={(e) => handleChange('amount', e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Type </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={cashbookData.type}
-                    onChange={(e) => handleChange("type", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value={""}>Select an Option</option>
-                    <option value={'in'}>Amount In</option>
-                    <option value={'out'}>Amount Out</option>
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="text-lg flex flex-col justify-start pt-1">Remarks </td>
-                <td className="pb-4">
-                  <TextField
-                    name="remarks"
-                    multiline
-                    rows={4}
-                    value={cashbookData.remarks}
-                    onChange={(e) => handleChange('remarks', e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">Staff </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={cashbookData.staff}
+                      onChange={(e) => handleChange("staff", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value={""}>Select an Option</option>
+                      {employees.map((employee, key) => (
+                        <option key={key} value={employee.username}>
+                          {employee.username}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Customer Name </td>
+                  <td className="pb-4">
+                    <TextField
+                      name="clientName"
+                      value={cashbookData.clientName}
+                      onChange={(e) => handleChange('clientName', e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Payment Type </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={cashbookData.top}
+                      onChange={(e) => handleChange("top", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                    >
+                      <option value={""}>Select an Option</option>
+                      {paymentTypes.map((top, key) => (
+                        <option key={key} value={top.value}>{top.name}</option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Amount </td>
+                  <td className="pb-4">
+                    <TextField
+                      name="amount"
+                      type='number'
+                      value={cashbookData.amount}
+                      onChange={(e) => handleChange('amount', e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Type </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={cashbookData.type}
+                      onChange={(e) => handleChange("type", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value={""}>Select an Option</option>
+                      <option value={'in'}>Amount In</option>
+                      <option value={'out'}>Amount Out</option>
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="text-lg flex flex-col justify-start pt-1">Remarks </td>
+                  <td className="pb-4">
+                    <TextField
+                      name="remarks"
+                      multiline
+                      rows={4}
+                      value={cashbookData.remarks}
+                      onChange={(e) => handleChange('remarks', e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

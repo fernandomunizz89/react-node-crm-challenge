@@ -1,10 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Topbar from "./Topbar";
 import { Table } from "../../../Components";
 import { getFollowUps, getEmployeeFollowUps } from "../../../redux/action/followUp";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
 import moment from "moment";
 
 const FollowUps = () => {
@@ -53,9 +52,6 @@ const FollowUps = () => {
     },
   ];
 
-
-  /////////////////////////////////////////// STATES //////////////////////////////////////////// 
-
   /////////////////////////////////////////// USE EFFECTS //////////////////////////////////////////// 
   useEffect(() => {
     loggedUser.role == 'employee'
@@ -64,8 +60,6 @@ const FollowUps = () => {
       :
       dispatch(getFollowUps(leadId))
   }, [])
-
-  /////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////// 
 
 
   return (

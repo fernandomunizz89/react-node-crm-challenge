@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getLead, updateLead } from "../../redux/action/lead";
-import { pakistanCities, countries } from "../../constant";
+import { countries } from "../../constant";
 import {
   Divider,
   Dialog,
@@ -23,8 +22,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 const EditModal = ({ open, setOpen, scroll, leadId }) => {
   ////////////////////////////////////// VARIABLES  /////////////////////////////////////
   const dispatch = useDispatch();
-  const { currentLead, isFetching } = useSelector((state) => state.lead);
-  const { employees, loggedUser } = useSelector((state) => state.user);
+  const { currentLead } = useSelector((state) => state.lead);
   const priorities = [
     { name: "Very Cold", value: "veryCold" },
     { name: "Cold", value: "cold" },
@@ -101,18 +99,6 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
   ////////////////////////////////////// FUNCTIONS  /////////////////////////////////////
   const handleSubmit = (e) => {
     e.preventDefault();
-    const {
-      clientName,
-      clientPhone,
-      country,
-      priority,
-      status,
-      degree,
-      major,
-      visa,
-      source,
-      description,
-    } = leadData;
 
     dispatch(updateLead(currentLead?._id, leadData));
     dispatch(getLeadReducer(null));
@@ -129,7 +115,6 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
     setOpen(false);
   };
 
-
   return (
     <div>
       <Dialog
@@ -138,7 +123,7 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="md"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -155,31 +140,33 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Client Name </td>
-                <td className="pb-4">
-                  <TextField
-                    value={leadData?.clientName}
-                    name="clientName"
-                    onChange={(e) => handleChange("clientName", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Phone </td>
-                <td className="pb-4">
-                  <TextField
-                    name="clientPhone"
-                    onChange={(e) => handleChange("clientPhone", e.target.value)}
-                    value={leadData?.clientPhone}
-                    type="number"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">Client Name </td>
+                  <td className="pb-4">
+                    <TextField
+                      value={leadData?.clientName}
+                      name="clientName"
+                      onChange={(e) => handleChange("clientName", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Phone </td>
+                  <td className="pb-4">
+                    <TextField
+                      name="clientPhone"
+                      onChange={(e) => handleChange("clientPhone", e.target.value)}
+                      value={leadData?.clientPhone}
+                      type="number"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
 
@@ -190,132 +177,134 @@ const EditModal = ({ open, setOpen, scroll, leadId }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Country </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={leadData?.country}
-                    onChange={(e) => handleChange("country", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value="">Select Country</option>
-                    {countries.map((country, key) => (
-                      <option key={key} value={country.name}>
-                        {country.name}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Degree </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={leadData?.degree}
-                    onChange={(e) => handleChange("degree", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value="">Select Degree</option>
-                    {degrees.map((item, key) => (
-                      <option key={key} value={item.value}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              {leadData?.degree === "other" && (
+              <tbody>
                 <tr>
-                  <td className="pb-4 text-lg">Degree Name </td>
+                  <td className="pb-4 text-lg">Country </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={leadData?.country}
+                      onChange={(e) => handleChange("country", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value="">Select Country</option>
+                      {countries.map((country, key) => (
+                        <option key={key} value={country.name}>
+                          {country.name}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Degree </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={leadData?.degree}
+                      onChange={(e) => handleChange("degree", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value="">Select Degree</option>
+                      {degrees.map((item, key) => (
+                        <option key={key} value={item.value}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                {leadData?.degree === "other" && (
+                  <tr>
+                    <td className="pb-4 text-lg">Degree Name </td>
+                    <td className="pb-4">
+                      <TextField
+                        onChange={(e) => handleChange("degreeName", e.target.value)}
+                        value={leadData?.degreeName}
+                        name="degreeName"
+                        type="text"
+                        size="small"
+                        fullWidth
+                      />
+                    </td>
+                  </tr>
+                )}
+                <tr>
+                  <td className="pb-4 text-lg">Visa </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={leadData?.visa}
+                      onChange={(e) => handleChange("visa", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value="">Select Visa</option>
+                      {Visa.map((item, key) => (
+                        <option key={key} value={item.value}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Priority </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={leadData?.priority}
+                      onChange={(e) => handleChange("priority", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value="">Select Priority</option>
+                      {priorities.map((item, key) => (
+                        <option key={key} value={item.value}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Status </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={leadData?.status}
+                      onChange={(e) => handleChange("status", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value="">Select Status</option>
+                      {statuses.map((item, key) => (
+                        <option key={key} value={item.value}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg flex mt-1 items-start">Source </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={leadData?.source}
+                      onChange={(e) => handleChange("source", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value="">Select Source</option>
+                      {sources.map((item, key) => (
+                        <option key={key} value={item.value}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="flex flex-col justify-start mt-1 text-lg">Description </td>
                   <td className="pb-4">
                     <TextField
-                      onChange={(e) => handleChange("degreeName", e.target.value)}
-                      value={leadData?.degreeName}
-                      name="degreeName"
+                      onChange={(e) => handleChange("description", e.target.value)}
+                      value={leadData?.description}
+                      name="description"
                       type="text"
                       size="small"
                       fullWidth
+                      multiline
+                      rows={5}
                     />
                   </td>
                 </tr>
-              )}
-              <tr>
-                <td className="pb-4 text-lg">Visa </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={leadData?.visa}
-                    onChange={(e) => handleChange("visa", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value="">Select Visa</option>
-                    {Visa.map((item, key) => (
-                      <option key={key} value={item.value}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Priority </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={leadData?.priority}
-                    onChange={(e) => handleChange("priority", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value="">Select Priority</option>
-                    {priorities.map((item, key) => (
-                      <option key={key} value={item.value}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Status </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={leadData?.status}
-                    onChange={(e) => handleChange("status", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value="">Select Status</option>
-                    {statuses.map((item, key) => (
-                      <option key={key} value={item.value}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg flex mt-1 items-start">Source </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={leadData?.source}
-                    onChange={(e) => handleChange("source", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value="">Select Source</option>
-                    {sources.map((item, key) => (
-                      <option key={key} value={item.value}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="flex flex-col justify-start mt-1 text-lg">Description </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("description", e.target.value)}
-                    value={leadData?.description}
-                    name="description"
-                    type="text"
-                    size="small"
-                    fullWidth
-                    multiline
-                    rows={5}
-                  />
-                </td>
-              </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

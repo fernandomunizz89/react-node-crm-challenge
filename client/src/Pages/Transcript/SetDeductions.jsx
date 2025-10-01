@@ -10,8 +10,7 @@ import {
 } from "@mui/material";
 import { PiNotepad, PiXLight } from "react-icons/pi";
 import { useDispatch, useSelector } from "react-redux";
-import { getDeduction, getDeductions, updateDeduction } from "../../redux/action/deduction";
-import { getDeductionsReducer } from "../../redux/reducer/deduction";
+import { getDeduction, updateDeduction } from "../../redux/action/deduction";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -63,7 +62,7 @@ const SetDeductions = ({ open, setOpen }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="sm"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -80,48 +79,50 @@ const SetDeductions = ({ open, setOpen }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Late Arrivals </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("lateArrivals", e.target.value)}
-                    value={deductionsData?.lateArrivals}
-                    name="lateArrivals"
-                    size="small"
-                    type="number"
-                    placeholder="Enter Amount per Late Arrival"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Half Days </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("halfDays", e.target.value)}
-                    value={deductionsData?.halfDays}
-                    name="halfDays"
-                    size="small"
-                    type="number"
-                    placeholder="Enter Amount per Half Day"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Day Offs </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("dayOffs", e.target.value)}
-                    value={deductionsData?.dayOffs}
-                    name="dayOffs"
-                    size="small"
-                    type="number"
-                    placeholder="Enter Amount per Day Off"
-                    fullWidth
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">Late Arrivals </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("lateArrivals", e.target.value)}
+                      value={deductionsData?.lateArrivals}
+                      name="lateArrivals"
+                      size="small"
+                      type="number"
+                      placeholder="Enter Amount per Late Arrival"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Half Days </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("halfDays", e.target.value)}
+                      value={deductionsData?.halfDays}
+                      name="halfDays"
+                      size="small"
+                      type="number"
+                      placeholder="Enter Amount per Half Day"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Day Offs </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("dayOffs", e.target.value)}
+                      value={deductionsData?.dayOffs}
+                      name="dayOffs"
+                      size="small"
+                      type="number"
+                      placeholder="Enter Amount per Day Off"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

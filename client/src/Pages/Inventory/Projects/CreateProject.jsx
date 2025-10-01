@@ -1,8 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createProject } from "../../../redux/action/project";
-import { CheckBox, Clear, UploadFile } from "@mui/icons-material";
-import { Loader, Upload } from "../../../utils";
+import { Upload } from "../../../utils";
 import { useNavigate } from "react-router-dom";
 import { deleteAllImagesReducer } from "../../../redux/reducer/upload";
 import {
@@ -13,12 +12,11 @@ import {
   Slide,
   DialogActions,
   TextField,
-  Autocomplete,
   FormGroup,
   FormControlLabel,
   Checkbox,
 } from "@mui/material";
-import { PiImages, PiNotepad, PiUser, PiXLight } from "react-icons/pi";
+import { PiUser, PiXLight } from "react-icons/pi";
 import { CFormSelect } from "@coreui/react";
 import { pakistanCities } from "../../../constant";
 import { getSocieties } from "../../../redux/action/society";
@@ -29,15 +27,10 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 
 const CreateProject = ({ open, setOpen, scroll }) => {
   //////////////////////////////////////// VARIABLES ////////////////////////////////////
-  let today = new Date();
-  let time = today.toLocaleTimeString();
-  let date = today.toLocaleDateString();
-  let dateTime = date + "  " + time;
-
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { isFetching } = useSelector((state) => state.project);
-  const { societies, isFetching: societiesFetching } = useSelector((state) => state.society);
+  const { societies } = useSelector((state) => state.society);
   const { urls } = useSelector((state) => state.upload);
   const ProjectinitialState = {
     title: "",
@@ -47,6 +40,7 @@ const CreateProject = ({ open, setOpen, scroll }) => {
     images: [],
     status: "active",
   };
+  
   //////////////////////////////////////// STATES ////////////////////////////////////
   const [projectData, setProjectData] = useState(ProjectinitialState);
 
@@ -87,7 +81,7 @@ const CreateProject = ({ open, setOpen, scroll }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="md"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -105,85 +99,87 @@ const CreateProject = ({ open, setOpen, scroll }) => {
             <Divider />
             <div className="flex flex-col gap-2 p-3 text-gray-500">
               <table className="mt-4">
-                <tr>
-                  <td className="pb-4 text-lg">Title </td>
-                  <td className="pb-4">
-                    <TextField
-                      value={projectData.title}
-                      onChange={(e) => handleChange("title", e.target.value)}
-                      fullWidth
-                      size="small"
-                      type="text"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="text-lg pt-1 flex flex-col justify-start">Description </td>
-                  <td className="pb-4">
-                    <TextField
-                      value={projectData.description}
-                      onChange={(e) => handleChange("description", e.target.value)}
-                      fullWidth
-                      size="small"
-                      type="number"
-                      multiline
-                      rows={4}
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="pb-4 text-lg">City </td>
-                  <td className="pb-4">
-                    <CFormSelect
-                      value={projectData.city}
-                      onChange={(e) => handleChange("city", e.target.value)}
-                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
-                    >
-                      <option value={""}>None</option>
-                      {pakistanCities.map((city, key) => (
-                        <option key={key} value={city}>{city}</option>
-                      ))}
-                    </CFormSelect>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="pb-4 text-lg">Society </td>
-                  <td className="pb-4">
-                    <CFormSelect
-                      value={projectData.society}
-                      onChange={(e) => handleChange("society", e.target.value)}
-                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
-                    >
-                      <option value={""}>None</option>
-                      {societies.map((society, key) => (
-                        <option key={key} value={society._id}>{society.title}</option>
-                      ))}
-                    </CFormSelect>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="pb-4 text-lg">images </td>
-                  <td className="pb-4 flex flex-wrap gap-[8px] ">
-                    <Upload image={projectData.images} isMultiple={true} />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="text-lg">Status </td>
-                  <td>
-                    <FormGroup>
-                      <FormControlLabel
-                        className="w-40 text-gray-400"
-                        onChange={(e) =>
-                          setProjectData({
-                            ...projectData,
-                            status: e.target.checked ? "active" : "inactive",
-                          })
-                        }
-                        control={<Checkbox defaultChecked style={{ color: "#20aee3" }} />}
+                <tbody>
+                  <tr>
+                    <td className="pb-4 text-lg">Title </td>
+                    <td className="pb-4">
+                      <TextField
+                        value={projectData.title}
+                        onChange={(e) => handleChange("title", e.target.value)}
+                        fullWidth
+                        size="small"
+                        type="text"
                       />
-                    </FormGroup>
-                  </td>
-                </tr>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="text-lg pt-1 flex flex-col justify-start">Description </td>
+                    <td className="pb-4">
+                      <TextField
+                        value={projectData.description}
+                        onChange={(e) => handleChange("description", e.target.value)}
+                        fullWidth
+                        size="small"
+                        type="number"
+                        multiline
+                        rows={4}
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pb-4 text-lg">City </td>
+                    <td className="pb-4">
+                      <CFormSelect
+                        value={projectData.city}
+                        onChange={(e) => handleChange("city", e.target.value)}
+                        className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                      >
+                        <option value={""}>None</option>
+                        {pakistanCities.map((city, key) => (
+                          <option key={key} value={city}>{city}</option>
+                        ))}
+                      </CFormSelect>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pb-4 text-lg">Society </td>
+                    <td className="pb-4">
+                      <CFormSelect
+                        value={projectData.society}
+                        onChange={(e) => handleChange("society", e.target.value)}
+                        className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                      >
+                        <option value={""}>None</option>
+                        {societies.map((society, key) => (
+                          <option key={key} value={society._id}>{society.title}</option>
+                        ))}
+                      </CFormSelect>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pb-4 text-lg">images </td>
+                    <td className="pb-4 flex flex-wrap gap-[8px] ">
+                      <Upload image={projectData.images} isMultiple={true} />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="text-lg">Status </td>
+                    <td>
+                      <FormGroup>
+                        <FormControlLabel
+                          className="w-40 text-gray-400"
+                          onChange={(e) =>
+                            setProjectData({
+                              ...projectData,
+                              status: e.target.checked ? "active" : "inactive",
+                            })
+                          }
+                          control={<Checkbox defaultChecked style={{ color: "#20aee3" }} />}
+                        />
+                      </FormGroup>
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </div>

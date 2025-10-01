@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { PiHandCoins, PiHouseLine, PiImage, PiMapPinLine, PiRuler, PiXLight } from "react-icons/pi";
+import { PiHandCoins, PiHouseLine, PiMapPinLine, PiRuler, PiXLight } from "react-icons/pi";
 import { Divider, Dialog, DialogContent, DialogTitle, Slide } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { Loader } from "../../../utils";
@@ -31,7 +31,7 @@ const ViewInventory = ({ open, setOpen, scroll, inventoryId }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="sm"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -55,22 +55,24 @@ const ViewInventory = ({ open, setOpen, scroll, inventoryId }) => {
                 <Divider />
 
                 <table className="flex flex-col gap-2">
-                  <tr className="pt-2 text-lg font-[350] flex items-center gap-8">
-                    <td>Property Type : </td>
-                    <td className="text-black font-normal capitalize">
-                      {currentInventory?.propertyType}
-                    </td>
-                  </tr>
-                  <td className="text-lg font-[350] flex items-center gap-[52px]">
-                    <td>Home Type : </td>
-                    <td className="text-black font-normal capitalize">
-                      {currentInventory?.homeType}
-                    </td>
-                  </td>
-                  <tr className="text-lg font-[350] pb-6 flex items-center gap-[64px]">
-                    <td>Total Beds :</td>
-                    <td className="text-black font-normal">{currentInventory?.beds}</td>
-                  </tr>
+                  <tbody>
+                    <tr className="pt-2 text-lg font-[350] flex items-center gap-8">
+                      <td>Property Type : </td>
+                      <td className="text-black font-normal capitalize">
+                        {currentInventory?.propertyType}
+                      </td>
+                    </tr>
+                    <tr className="text-lg font-[350] flex items-center gap-[52px]">
+                      <td>Home Type : </td>
+                      <td className="text-black font-normal capitalize">
+                        {currentInventory?.homeType}
+                      </td>
+                    </tr>
+                    <tr className="text-lg font-[350] pb-6 flex items-center gap-[64px]">
+                      <td>Total Beds :</td>
+                      <td className="text-black font-normal">{currentInventory?.beds}</td>
+                    </tr>
+                  </tbody>
                 </table>
 
                 <div className="flex items-center pb-2 gap-3 text-[20px]">
@@ -79,14 +81,16 @@ const ViewInventory = ({ open, setOpen, scroll, inventoryId }) => {
                 </div>
                 <Divider />
                 <table>
-                  <tr className="pt-2 text-lg font-[350] flex items-center gap-[120px]">
-                    <td>City : </td>
-                    <td className="text-black font-normal capitalize">{currentInventory?.city}</td>
-                  </tr>
-                  <tr className="text-lg font-[350] pb-6 flex items-center gap-[30px]">
-                    <td>Location Area : </td>
-                    <td className="text-black font-normal capitalize">{currentInventory?.region}</td>
-                  </tr>
+                  <tbody>
+                    <tr className="pt-2 text-lg font-[350] flex items-center gap-[120px]">
+                      <td>City : </td>
+                      <td className="text-black font-normal capitalize">{currentInventory?.city}</td>
+                    </tr>
+                    <tr className="text-lg font-[350] pb-6 flex items-center gap-[30px]">
+                      <td>Location Area : </td>
+                      <td className="text-black font-normal capitalize">{currentInventory?.region}</td>
+                    </tr>
+                  </tbody>
                 </table>
 
                 <div className="flex items-center pb-2 gap-3 text-[20px]">
@@ -95,16 +99,18 @@ const ViewInventory = ({ open, setOpen, scroll, inventoryId }) => {
                 </div>
                 <Divider />
                 <table>
-                <tr className="pt-2 text-lg font-[350] flex items-center gap-[34px]">
-                  <td>Area in Marla : </td>
-                  <td className="text-black font-normal">{currentInventory?.area} Marla</td>
-                </tr>
-                <tr className="text-lg font-[350] pb-6 flex items-center gap-[15px]">
-                  <td>Area in sq feets : </td>
-                  <td className="text-black font-normal">
-                    {currentInventory?.area * 273} sq feets
-                  </td>
-                </tr>
+                  <tbody>
+                    <tr className="pt-2 text-lg font-[350] flex items-center gap-[34px]">
+                      <td>Area in Marla : </td>
+                      <td className="text-black font-normal">{currentInventory?.area} Marla</td>
+                    </tr>
+                    <tr className="text-lg font-[350] pb-6 flex items-center gap-[15px]">
+                      <td>Area in sq feets : </td>
+                      <td className="text-black font-normal">
+                        {currentInventory?.area * 273} sq feets
+                      </td>
+                    </tr>
+                  </tbody>
                 </table>
 
                 <div className="flex items-center pb-2 gap-3 text-[20px]">
@@ -113,9 +119,11 @@ const ViewInventory = ({ open, setOpen, scroll, inventoryId }) => {
                 </div>
                 <Divider />
                 <table>
-                <tr className="text-lg font-[350] pb-6 pt-2 flex items-center gap-[40px]">
-                  <td>Selling Price : </td><td className="text-black font-normal">Rs. {currentInventory?.price}</td>
-                </tr>
+                  <tbody>
+                    <tr className="text-lg font-[350] pb-6 pt-2 flex items-center gap-[40px]">
+                      <td>Selling Price : </td><td className="text-black font-normal">Rs. {currentInventory?.price}</td>
+                    </tr>
+                  </tbody>
                 </table>
               </div>
             </div>

@@ -39,16 +39,18 @@ const FilterDrawer = ({ open, setOpen, isFiltered, setIsFiltered }) => {
         </div>
         <div className="p-4 flex flex-col gap-4">
           <table>
-            <tr>
-              <td className="w-24 pt-4">Approvals : </td>
-              <td className="pt-4">
-                <Select type="text" size="small" fullWidth>
-                  <MenuItem value="accepted">Accepted</MenuItem>
-                  <MenuItem value="underProcess">Under Process</MenuItem>
-                  <MenuItem value="rejected">Rejected</MenuItem>
-                </Select>
-              </td>
-            </tr>
+            <tbody>
+              <tr>
+                <td className="w-24 pt-4">Approvals : </td>
+                <td className="pt-4">
+                  <Select type="text" size="small" fullWidth>
+                    <MenuItem value="accepted">Accepted</MenuItem>
+                    <MenuItem value="underProcess">Under Process</MenuItem>
+                    <MenuItem value="rejected">Rejected</MenuItem>
+                  </Select>
+                </td>
+              </tr>
+            </tbody>
           </table>
           <div className="flex gap-4 justify-end">
             <button

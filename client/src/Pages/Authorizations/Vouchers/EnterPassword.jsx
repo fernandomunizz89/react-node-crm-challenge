@@ -1,7 +1,5 @@
-import { Close } from "@mui/icons-material";
 import { Dialog, DialogActions, DialogContent, DialogTitle, TextField, Slide, } from "@mui/material";
-import { useState } from "react";
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { PiXLight } from "react-icons/pi";
 import { Loader } from "../../../utils";
@@ -15,14 +13,10 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 const EnterPassword = ({ open, setOpen, type, approval, approvalId }) => {
   ////////////////////////////////////// VARIABLES  /////////////////////////////////////
   const dispatch = useDispatch();
-  const { currentLead, isFetching } = useSelector((state) => state.lead);
-  const { loggedUser } = useSelector(state => state.user)
+  const { isFetching } = useSelector((state) => state.lead);
 
   ////////////////////////////////////// STATES  /////////////////////////////////////
   const [password, setPassword] = useState('');
-
-  ////////////////////////////////////// USE EFFECTS  /////////////////////////////////////
-
 
   ////////////////////////////////////// FUNCTIONS  /////////////////////////////////////
   const handleApprove = () => {
@@ -37,8 +31,6 @@ const EnterPassword = ({ open, setOpen, type, approval, approvalId }) => {
     setPassword('')
   };
 
-
-
   return (
     <div>
       <Dialog
@@ -46,7 +38,7 @@ const EnterPassword = ({ open, setOpen, type, approval, approvalId }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={() => setOpen(false)}
-        fullWidth="xs"
+        fullWidth
         maxWidth="xs"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -63,18 +55,20 @@ const EnterPassword = ({ open, setOpen, type, approval, approvalId }) => {
           <DialogContent>
             <div className="flex flex-col gap-2 p-3 text-gray-500 font-primary">
               <table className="w-full">
-                <tr>
-                  <td className="pb-4 text-lg">Password </td>
-                  <td className="pb-4 w-64">
-                    <TextField
-                      onChange={(e) => setPassword(e.target.value)}
-                      value={password}
-                      type="password"
-                      size="small"
-                      fullWidth
-                    />
-                  </td>
-                </tr>
+                <tbody>
+                  <tr>
+                    <td className="pb-4 text-lg">Password </td>
+                    <td className="pb-4 w-64">
+                      <TextField
+                        onChange={(e) => setPassword(e.target.value)}
+                        value={password}
+                        type="password"
+                        size="small"
+                        fullWidth
+                      />
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </DialogContent>

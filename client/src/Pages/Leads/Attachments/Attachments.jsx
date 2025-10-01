@@ -54,7 +54,7 @@ const Attachments = ({ open, setOpen, leadId }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={() => setOpen(false)}
-        fullWidth="md"
+        fullWidth
         maxWidth="md"
         aria-describedby="alert-dialog-slide-description"
       >

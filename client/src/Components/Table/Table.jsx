@@ -1,30 +1,19 @@
 import React from "react";
-import { Search } from "@mui/icons-material";
-import { Box, CircularProgress } from "@mui/material";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { useState } from "react";
+import { Box } from "@mui/material";
+import { DataGrid } from "@mui/x-data-grid";
 import { Loader } from "../../utils";
-import Grid from "@mui/material/Grid";
-import Button from "@mui/material/Button";
 import Snackbar from "@mui/material/Snackbar";
 
 const Table = ({ columns, rows, isFetching, error, rowsPerPage }) => {
-  //////////////////////////////////////// VARIABLES ///////////////////////////////////
-
   //////////////////////////////////////// STATES //////////////////////////////////////
-  const [searchValue, setSearchValue] = useState("");
   const [state, setState] = React.useState({
     open: false,
     vertical: "top",
     horizontal: "center",
   });
-  const { vertical, horizontal, open } = state;
+  const { vertical, horizontal} = state;
 
   //////////////////////////////////////// FUNCTIONS ///////////////////////////////////
-  const handleClick = (newState) => () => {
-    setState({ ...newState, open: true });
-  };
-
   const handleClose = () => {
     setState({ ...state, open: false });
   };
@@ -40,7 +29,7 @@ const Table = ({ columns, rows, isFetching, error, rowsPerPage }) => {
         <Box sx={{ width: 500 }}>
           <Snackbar
             anchorOrigin={{ vertical, horizontal }}
-            open={error ? handleClick({ vertical: 'bottom', horizontal: 'right' }) : handleClose}
+            open={Boolean(error)}
             onClose={handleClose}
             message={error}
             key={vertical + horizontal}

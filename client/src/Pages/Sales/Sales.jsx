@@ -87,19 +87,21 @@ function Sales() {
         <div className="flex gap-[10px] items-center transition-all">
           <div>
             <Tooltip placement="top" title="Delete">
-              {" "}
-              <PiTrashLight
-                onClick={() => handleOpenDeleteModal(params.row._id)}
-                className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
-              />
-            </Tooltip>
+              <span>
+                <PiTrashLight
+                  onClick={() => handleOpenDeleteModal(params.row._id)}
+                  className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
+                />
+              </span>
+          </Tooltip>
           </div>
           <Tooltip placement="top" title="Edit">
-            {" "}
-            <CiEdit
-              onClick={() => handleOpenEditModal(params.row)}
-              className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
-            />
+            <span>
+              <CiEdit
+                onClick={() => handleOpenEditModal(params.row)}
+                className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
+              />
+            </span>
           </Tooltip>
         </div>
       ),

@@ -5,15 +5,13 @@ import {
   FormGroup,
   TextField,
 } from "@mui/material";
-import { useEffect, useRef, useState } from "react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { updateSociety } from "../../../redux/action/society";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteAllImagesReducer } from "../../../redux/reducer/upload";
 import { Upload } from "../../../utils";
-import { PiImages, PiNotepad, PiUser, PiXLight } from "react-icons/pi";
+import { PiUser, PiXLight } from "react-icons/pi";
 import { Divider, Dialog, DialogContent, DialogTitle, Slide } from "@mui/material";
-import { pakistanCities } from "../../../constant";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -61,7 +59,7 @@ const EditSociety = ({ open, setOpen, scroll }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="md"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -79,52 +77,54 @@ const EditSociety = ({ open, setOpen, scroll }) => {
             <Divider />
             <div className="flex flex-col gap-2 p-3 text-gray-500">
               <table className="mt-4">
-                <tr>
-                  <td className="pb-4 text-lg">Title </td>
-                  <td className="pb-4">
-                    <TextField
-                      name="title"
-                      value={societyData?.title}
-                      onChange={(e) => handleInputChange('title', e.target.value)}
-                      fullWidth
-                      size="small"
-                      type="text"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="text-lg pt-1 flex flex-col justify-start">Description </td>
-                  <td className="pb-4">
-                    <TextField
-                      name="description"
-                      value={societyData?.description}
-                      onChange={(e) => handleInputChange('description', e.target.value)}
-                      fullWidth
-                      size="small"
-                      type="number"
-                      multiline
-                      rows={4}
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="pb-4 text-lg">Images </td>
-                  <td className="pb-4 flex flex-wrap gap-[8px] ">
-                    <Upload image={societyData?.images} isMultiple={true} />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="text-lg">Status </td>
-                  <td>
-                    <FormGroup>
-                      <FormControlLabel
-                        className="w-40 text-gray-400"
-                        onChange={(e) => setSocietyData({ ...societyData, 'status': e.target.checked ? "active" : "inactive" })}
-                        control={<Checkbox defaultChecked style={{ color: "#20aee3" }} />}
+                <tbody>
+                  <tr>
+                    <td className="pb-4 text-lg">Title </td>
+                    <td className="pb-4">
+                      <TextField
+                        name="title"
+                        value={societyData?.title}
+                        onChange={(e) => handleInputChange('title', e.target.value)}
+                        fullWidth
+                        size="small"
+                        type="text"
                       />
-                    </FormGroup>
-                  </td>
-                </tr>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="text-lg pt-1 flex flex-col justify-start">Description </td>
+                    <td className="pb-4">
+                      <TextField
+                        name="description"
+                        value={societyData?.description}
+                        onChange={(e) => handleInputChange('description', e.target.value)}
+                        fullWidth
+                        size="small"
+                        type="number"
+                        multiline
+                        rows={4}
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pb-4 text-lg">Images </td>
+                    <td className="pb-4 flex flex-wrap gap-[8px] ">
+                      <Upload image={societyData?.images} isMultiple={true} />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="text-lg">Status </td>
+                    <td>
+                      <FormGroup>
+                        <FormControlLabel
+                          className="w-40 text-gray-400"
+                          onChange={(e) => setSocietyData({ ...societyData, 'status': e.target.checked ? "active" : "inactive" })}
+                          control={<Checkbox defaultChecked style={{ color: "#20aee3" }} />}
+                        />
+                      </FormGroup>
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </div>

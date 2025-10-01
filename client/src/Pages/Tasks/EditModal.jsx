@@ -1,26 +1,12 @@
-import { Close } from "@mui/icons-material";
-import { Autocomplete, DialogActions, TextField } from "@mui/material";
-import { useEffect, useState } from "react";
-import React from "react";
+import { DialogActions, TextField } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { updateTask } from "../../redux/action/task";
 import { useDispatch, useSelector } from "react-redux";
-import { getTaskReducer } from "../../redux/reducer/task";
 import {
-  PiHandCoins,
-  PiHouseLine,
-  PiImage,
-  PiImages,
-  PiMapPinLine,
   PiNotepad,
-  PiRuler,
   PiXLight,
 } from "react-icons/pi";
 import { Divider, Dialog, DialogContent, DialogTitle, Slide } from "@mui/material";
-import { pakistanCities } from "../../constant";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DesktopDatePicker } from "@mui/x-date-pickers";
 import { CFormSelect } from "@coreui/react";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -30,7 +16,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 const EditModal = ({ open, setOpen }) => {
   ///////////////////////////////////// VARIABLES /////////////////////////////////////
   const dispatch = useDispatch();
-  const { currentTask: task, isFetching, error } = useSelector((state) => state.task);
+  const { currentTask: task, isFetching } = useSelector((state) => state.task);
   const initialTaskState = {
     completedTask: "",
     completedTaskDate: "",
@@ -114,7 +100,7 @@ const EditModal = ({ open, setOpen }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="sm"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -131,103 +117,105 @@ const EditModal = ({ open, setOpen }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Task </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    size="sm"
-                    value={taskData?.completedTask}
-                    onChange={(e) => handleInputChange("completedTask", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    {completedTasks.map((task, index) => (
-                      <option key={index} value={task.value}>
-                        {task.name}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Completed Date </td>
-                <td className="pb-4">
-                  <TextField
-                    type="date"
-                    onChange={(e) => handleInputChange("completedTaskDate", e.target.value)}
-                    value={taskData?.completedTaskDate}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Status </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    size="sm"
-                    value={taskData?.completedTaskStatus}
-                    onChange={(e) => handleInputChange("completedTaskStatus", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value="successful">Successful</option>
-                    <option value="unsuccessful">Unsuccessful</option>
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="flex items-start pt-2 text-lg">Comment </td>
-                <td className="pb-4">
-                  <TextField
-                    multiline
-                    rows={5}
-                    type="text"
-                    value={taskData?.completedTaskComment}
-                    onChange={(e) => handleInputChange("completedTaskComment", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Next Task </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    size="sm"
-                    value={taskData?.newTask}
-                    onChange={(e) => handleInputChange("newTask", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    {newTasks.map((task, index) => (
-                      <option key={index} value={task.value}>
-                        {task.name}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Deadline </td>
-                <td className="pb-4">
-                  <TextField
-                    type="date"
-                    onChange={(e) => handleInputChange("newTaskDeadline", e.target.value)}
-                    value={taskData?.newTaskDeadline}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="flex items-start pt-2 text-lg">Comment </td>
-                <td className="pb-4">
-                  <TextField
-                    multiline
-                    rows={5}
-                    type="text"
-                    value={taskData?.newTaskComment}
-                    onChange={(e) => handleInputChange("newTaskComment", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">Task </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      size="sm"
+                      value={taskData?.completedTask}
+                      onChange={(e) => handleInputChange("completedTask", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      {completedTasks.map((task, index) => (
+                        <option key={index} value={task.value}>
+                          {task.name}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Completed Date </td>
+                  <td className="pb-4">
+                    <TextField
+                      type="date"
+                      onChange={(e) => handleInputChange("completedTaskDate", e.target.value)}
+                      value={taskData?.completedTaskDate}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Status </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      size="sm"
+                      value={taskData?.completedTaskStatus}
+                      onChange={(e) => handleInputChange("completedTaskStatus", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value="successful">Successful</option>
+                      <option value="unsuccessful">Unsuccessful</option>
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="flex items-start pt-2 text-lg">Comment </td>
+                  <td className="pb-4">
+                    <TextField
+                      multiline
+                      rows={5}
+                      type="text"
+                      value={taskData?.completedTaskComment}
+                      onChange={(e) => handleInputChange("completedTaskComment", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Next Task </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      size="sm"
+                      value={taskData?.newTask}
+                      onChange={(e) => handleInputChange("newTask", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      {newTasks.map((task, index) => (
+                        <option key={index} value={task.value}>
+                          {task.name}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Deadline </td>
+                  <td className="pb-4">
+                    <TextField
+                      type="date"
+                      onChange={(e) => handleInputChange("newTaskDeadline", e.target.value)}
+                      value={taskData?.newTaskDeadline}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="flex items-start pt-2 text-lg">Comment </td>
+                  <td className="pb-4">
+                    <TextField
+                      multiline
+                      rows={5}
+                      type="text"
+                      value={taskData?.newTaskComment}
+                      onChange={(e) => handleInputChange("newTaskComment", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

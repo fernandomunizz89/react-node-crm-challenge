@@ -74,7 +74,7 @@ const CreateSale = ({ open, setOpen, scroll }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="sm"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -91,87 +91,89 @@ const CreateSale = ({ open, setOpen, scroll }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Staff </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={saleData.staff}
-                    onChange={(e) => handleChange("staff", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
-                  >
-                    <option value={""}>Select an Option</option>
-                    {employees.map((employee, key) => (
-                      <option key={key} value={employee.username}>{employee.username}</option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Client Name </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("clientName", e.target.value)}
-                    value={saleData.clientName}
-                    name="clientName"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Net Price </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("net", e.target.value)}
-                    value={saleData.net}
-                    name="net"
-                    size="small"
-                    type="number"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Recieved </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("received", e.target.value)}
-                    value={saleData.received}
-                    name="received"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Profit </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={handleChange}
-                    value={saleData.received - saleData.net}
-                    name="profit"
-                    size="small"
-                    type="number"
-                    disabled
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Type of Payment </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={saleData.top}
-                    onChange={(e) => handleChange("top", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
-                  >
-                    <option value={""}>Select an Option</option>
-                    <option value={"card"}>Card</option>
-                    <option value={"cash"}>Cash</option>
-                    <option value={"cheque"}>Cheque</option>
-                  </CFormSelect>
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">Staff </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={saleData.staff}
+                      onChange={(e) => handleChange("staff", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                    >
+                      <option value={""}>Select an Option</option>
+                      {employees.map((employee, key) => (
+                        <option key={key} value={employee.username}>{employee.username}</option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Client Name </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("clientName", e.target.value)}
+                      value={saleData.clientName}
+                      name="clientName"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Net Price </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("net", e.target.value)}
+                      value={saleData.net}
+                      name="net"
+                      size="small"
+                      type="number"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Recieved </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("received", e.target.value)}
+                      value={saleData.received}
+                      name="received"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Profit </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={handleChange}
+                      value={saleData.received - saleData.net}
+                      name="profit"
+                      size="small"
+                      type="number"
+                      disabled
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Type of Payment </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={saleData.top}
+                      onChange={(e) => handleChange("top", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black"
+                    >
+                      <option value={""}>Select an Option</option>
+                      <option value={"card"}>Card</option>
+                      <option value={"cash"}>Cash</option>
+                      <option value={"cheque"}>Cheque</option>
+                    </CFormSelect>
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

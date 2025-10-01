@@ -10,8 +10,8 @@ import {
 } from "@mui/material";
 import { PiNotepad, PiXLight } from "react-icons/pi";
 import { useDispatch, useSelector } from "react-redux";
-import { getDeductions, updateDeduction } from "../../redux/action/deduction";
-import { getDeductionReducer, getDeductionsReducer } from "../../redux/reducer/deduction";
+import { getDeductions } from "../../redux/action/deduction";
+import { getDeductionReducer } from "../../redux/reducer/deduction";
 import SetDeductions from "./SetDeductions";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -66,7 +66,7 @@ const ShowDeductions = ({ open, setOpen }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="sm"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -83,58 +83,59 @@ const ShowDeductions = ({ open, setOpen }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Late Arrivals </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("lateArrivals", e.target.value)}
-                    value={deductionsData[0]?.lateArrivals}
-                    name="lateArrivals"
-                    size="small"
-                    type="number"
-                    disabled
-                    fullWidth
-                    InputProps={{
-                      startAdornment: <div style={{ marginRight: 8 }}>Rs.</div>,
-                    }}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Half Days </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("halfDays", e.target.value)}
-                    value={deductionsData[0]?.halfDays}
-                    name="halfDays"
-                    size="small"
-                    type="number"
-                    fullWidth
-                    disabled
-                    initialState
-                    InputProps={{
-                      startAdornment: <div style={{ marginRight: 8 }}>Rs.</div>,
-                    }}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Day Offs </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("dayOffs", e.target.value)}
-                    value={deductionsData[0]?.dayOffs}
-                    name="dayOffs"
-                    size="small"
-                    type="number"
-                    disabled
-                    fullWidth
-                    InputProps={{
-                      startAdornment: <div style={{ marginRight: 8 }}>Rs.</div>,
-                    }}
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">Late Arrivals </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("lateArrivals", e.target.value)}
+                      value={deductionsData[0]?.lateArrivals}
+                      name="lateArrivals"
+                      size="small"
+                      type="number"
+                      disabled
+                      fullWidth
+                      InputProps={{
+                        startAdornment: <div style={{ marginRight: 8 }}>Rs.</div>,
+                      }}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Half Days </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("halfDays", e.target.value)}
+                      value={deductionsData[0]?.halfDays}
+                      name="halfDays"
+                      size="small"
+                      type="number"
+                      fullWidth
+                      disabled
+                      InputProps={{
+                        startAdornment: <div style={{ marginRight: 8 }}>Rs.</div>,
+                      }}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Day Offs </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("dayOffs", e.target.value)}
+                      value={deductionsData[0]?.dayOffs}
+                      name="dayOffs"
+                      size="small"
+                      type="number"
+                      disabled
+                      fullWidth
+                      InputProps={{
+                        startAdornment: <div style={{ marginRight: 8 }}>Rs.</div>,
+                      }}
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

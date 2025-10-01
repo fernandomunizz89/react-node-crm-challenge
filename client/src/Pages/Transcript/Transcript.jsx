@@ -101,17 +101,20 @@ const Transcript = () => {
       renderCell: (params) => (
         <div className="flex items-center gap-4">
           <Tooltip placement="top" title="Delete">
-            {" "}
-            <PiTrashLight
-              onClick={() => handleOpenDeleteModal(params.row?._id)}
-              className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
-            />
+            <span>
+              <PiTrashLight
+                onClick={() => handleOpenDeleteModal(params.row?._id)}
+                className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
+              />
+            </span>
           </Tooltip>
           <Tooltip placement="top" title="Download">
-            <PiDownloadSimpleLight
-              onClick={() => handleDownload(params.row)}
-              className="hover:text-green-700 text-green-500 cursor-pointer text-[23px]"
-            />
+            <span>
+              <PiDownloadSimpleLight
+                onClick={() => handleDownload(params.row)}
+                className="hover:text-green-700 text-green-500 cursor-pointer text-[23px]"
+              />
+            </span>
           </Tooltip>
         </div>
       ),

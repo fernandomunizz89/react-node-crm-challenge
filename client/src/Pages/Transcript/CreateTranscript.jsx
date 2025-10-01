@@ -23,7 +23,6 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
   ////////////////////////////////////////// VARIABLES //////////////////////////////////
   const dispatch = useDispatch();
   const { employees } = useSelector((state) => state.user);
-  const { isFetching } = useSelector((state) => state.transcript);
   const { deductions } = useSelector((state) => state.deduction);
 
   const initialState = {
@@ -91,7 +90,7 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="sm"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -108,156 +107,160 @@ const CreateTranscript = ({ open, setOpen, scroll }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Employee Name </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={transcriptData.employeeName}
-                    onChange={(e) => handleChange("employeeName", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value={""}>Select an Option</option>
-                    {employees.map((employee, key) => (
-                      <option key={key} value={employee.username}>
-                        {employee.username}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Designation </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("designation", e.target.value)}
-                    value={transcriptData.designation}
-                    name="designation"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Phone Number </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("phone", e.target.value)}
-                    value={transcriptData.phone}
-                    name="phone"
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Salary Month </td>
-                <td className="pb-4">
-                  <CFormSelect
-                    value={transcriptData.salaryMonth}
-                    onChange={(e) => handleChange("salaryMonth", e.target.value)}
-                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                    <option value={""}>Select an Option</option>
-                    {months.map((employee, key) => (
-                      <option key={key} value={employee}>
-                        {employee}
-                      </option>
-                    ))}
-                  </CFormSelect>
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Total Salary </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("totalSalary", e.target.value)}
-                    value={transcriptData.totalSalary}
-                    name="totalSalary"
-                    size="small"
-                    type="number"
-                    fullWidth
-                    InputProps={{
-                      startAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>Rs.</div>,
-                    }}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Late Arrivals </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("lateArrivals", e.target.value)}
-                    value={transcriptData.lateArrivals}
-                    name="lateArrivals"
-                    size="small"
-                    type="number"
-                    fullWidth
-                    InputProps={{
-                      endAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>X&nbsp;{deductions[0]?.lateArrivals}</div>,
-                    }}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Half Days </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("halfDays", e.target.value)}
-                    value={transcriptData.halfDays}
-                    name="halfDays"
-                    size="small"
-                    type="number"
-                    fullWidth
-                    InputProps={{
-                      endAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>X&nbsp;{deductions[0]?.halfDays}</div>,
-                    }}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Day Offs </td>
-                <td className="pb-4 flex items-center gap-4">
-                  <TextField
-                    onChange={(e) => handleChange("dayOffs", e.target.value)}
-                    value={transcriptData.dayOffs}
-                    placeholder="Number of Day Offs"
-                    name="dayOffs"
-                    size="small"
-                    type="number"
-                    fullWidth
-                  />
-                  <div>X</div>
-                  <TextField
-                    onChange={(e) => handleChange("amountPerDayOff", e.target.value)}
-                    value={transcriptData.amountPerDayOff}
-                    placeholder="Amount Per Day Off"
-                    name="amountPerDayOff"
-                    size="small"
-                    type="number"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Net Salary </td>
-                <td className="pb-4">
-                  <TextField
-                    onChange={(e) => handleChange("netSalary", e.target.value)}
-                    value={
-                      (transcriptData.netSalary =
-                        transcriptData.totalSalary -
-                        transcriptData.lateArrivals * deductions[0]?.lateArrivals -
-                        transcriptData.halfDays * deductions[0]?.halfDays -
-                        transcriptData.dayOffs * transcriptData.amountPerDayOff)
-                    }
-                    name="netSalary"
-                    size="small"
-                    type="number"
-                    fullWidth
-                    InputProps={{
-                      startAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>Rs.</div>,
-                    }}
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">Employee Name </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={transcriptData.employeeName}
+                      onChange={(e) => handleChange("employeeName", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value={""}>Select an Option</option>
+                      {employees.map((employee, key) => (
+                        <option key={key} value={employee.username}>
+                          {employee.username}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Designation </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("designation", e.target.value)}
+                      value={transcriptData.designation}
+                      name="designation"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Phone Number </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("phone", e.target.value)}
+                      value={transcriptData.phone}
+                      name="phone"
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Salary Month </td>
+                  <td className="pb-4">
+                    <CFormSelect
+                      value={transcriptData.salaryMonth}
+                      onChange={(e) => handleChange("salaryMonth", e.target.value)}
+                      className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                      <option value={""}>Select an Option</option>
+                      {months.map((employee, key) => (
+                        <option key={key} value={employee}>
+                          {employee}
+                        </option>
+                      ))}
+                    </CFormSelect>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Total Salary </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("totalSalary", e.target.value)}
+                      value={transcriptData.totalSalary}
+                      name="totalSalary"
+                      size="small"
+                      type="number"
+                      fullWidth
+                      InputProps={{
+                        startAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>Rs.</div>,
+                      }}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Late Arrivals </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("lateArrivals", e.target.value)}
+                      value={transcriptData.lateArrivals}
+                      name="lateArrivals"
+                      size="small"
+                      type="number"
+                      fullWidth
+                      InputProps={{
+                        endAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>X&nbsp;{deductions[0]?.lateArrivals}</div>,
+                      }}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Half Days </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("halfDays", e.target.value)}
+                      value={transcriptData.halfDays}
+                      name="halfDays"
+                      size="small"
+                      type="number"
+                      fullWidth
+                      InputProps={{
+                        endAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>X&nbsp;{deductions[0]?.halfDays}</div>,
+                      }}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Day Offs </td>
+                  <td className="pb-4 flex items-center gap-4">
+                    <TextField
+                      onChange={(e) => handleChange("dayOffs", e.target.value)}
+                      value={transcriptData.dayOffs}
+                      placeholder="Number of Day Offs"
+                      name="dayOffs"
+                      size="small"
+                      type="number"
+                      fullWidth
+                    />
+                    <div>X</div>
+                    <TextField
+                      onChange={(e) => handleChange("amountPerDayOff", e.target.value)}
+                      value={transcriptData.amountPerDayOff}
+                      placeholder="Amount Per Day Off"
+                      name="amountPerDayOff"
+                      size="small"
+                      type="number"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Net Salary </td>
+                  <td className="pb-4">
+                    <TextField
+                      onChange={(e) => handleChange("netSalary", e.target.value)}
+                      value={
+                        transcriptData.totalSalary && deductions[0] 
+                          ? (transcriptData.netSalary =
+                              Number(transcriptData.totalSalary || 0) -
+                              Number(transcriptData.lateArrivals || 0) * Number(deductions[0]?.lateArrivals || 0) -
+                              Number(transcriptData.halfDays || 0) * Number(deductions[0]?.halfDays || 0) -
+                              Number(transcriptData.dayOffs || 0) * Number(transcriptData.amountPerDayOff || 0))
+                          : ""
+                      }
+                      name="netSalary"
+                      size="small"
+                      type="number"
+                      fullWidth
+                      InputProps={{
+                        startAdornment: <div style={{ marginRight: 8, opacity: 0.5 }}>Rs.</div>,
+                      }}
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

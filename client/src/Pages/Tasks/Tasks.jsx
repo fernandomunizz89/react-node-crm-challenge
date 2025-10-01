@@ -1,13 +1,13 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Table } from "../../Components";
 import Topbar from "./Topbar";
 import Task from "./Task";
 import { useDispatch, useSelector } from "react-redux";
-import { getTasks } from "../../redux/action/task";
+import { getTasks, updateTask } from "../../redux/action/task";
 import EditModal from "./EditModal";
 import DeleteModal from "./DeleteModal";
 import { getTaskReducer, getTasksReducer } from "../../redux/reducer/task";
-import { PiArchiveThin, PiDotsThreeOutlineThin, PiTrashLight } from "react-icons/pi";
+import { PiDotsThreeOutlineThin } from "react-icons/pi";
 import { CiEdit } from "react-icons/ci";
 import { format } from "timeago.js";
 import { Dropdown, Menu, MenuButton, MenuItem, menuItemClasses } from "@mui/base";
@@ -212,26 +212,21 @@ function Tasks() {
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <div className="flex gap-[10px] ">
-          {/* <Tooltip placement="top" title="Delete">
-            {" "}
-            <PiTrashLight
-              onClick={() => handleOpenDeleteModal(params.row._id)}
-              className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
-            />
-          </Tooltip> */}
           <Tooltip placement="top" title="View">
-            {" "}
-            <IoOpenOutline
-              onClick={() => handleClickOpen(params.row)}
-              className="cursor-pointer text-orange-500 text-[23px] hover:text-orange-400"
-            />
+            <span>
+              <IoOpenOutline
+                onClick={() => handleClickOpen(params.row)}
+                className="cursor-pointer text-orange-500 text-[23px] hover:text-orange-400"
+              />
+            </span>
           </Tooltip>
           <Tooltip placement="top" title="Edit">
-            {" "}
-            <CiEdit
-              onClick={() => handleOpenEditModal(params.row)}
-              className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
-            />
+            <span>
+              <CiEdit
+                onClick={() => handleOpenEditModal(params.row)}
+                className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
+              />
+            </span>
           </Tooltip>
 
           <Dropdown>
@@ -278,27 +273,17 @@ function Tasks() {
   }, [isFiltered]);
 
   ////////////////////////////////////// FUNCTION //////////////////////////////
-  const handleOpenStatusModal = (task) => {
-    setOpenStatusModal(true);
-    dispatch(getTaskReducer(task));
-  };
-  const handleOpenArchive = () => {
-    //
-    //
-  };
   const handleClickOpen = (task) => {
     dispatch(getTaskReducer(task));
     setOpenTask(true);
+  };
+  const handleOpenArchive = (task) => {
+    dispatch(updateTask(task._id, { isArchived: true }, { loading: false }));
   };
   const handleOpenEditModal = (task) => {
     dispatch(getTaskReducer(task));
     setOpenEditModal(true);
   };
-  const handleOpenDeleteModal = (taskId) => {
-    setSelectedTaskId(taskId);
-    setOpenDeleteModal(true);
-  };
-console.log('that')
   return (
     <div className="w-full h-fit bg-inherit flex flex-col">
       <EditModal open={openEditModal} setOpen={setOpenEditModal} />

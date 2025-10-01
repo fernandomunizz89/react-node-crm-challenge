@@ -1,10 +1,5 @@
-import { Close, Description, Flag, PriorityHigh, Timeline } from "@mui/icons-material";
-import { IconButton, Modal } from "@mui/material";
-import { useEffect, useState } from "react";
 import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import { getTask } from "../../redux/action/task";
+import { useSelector } from "react-redux";
 import { PiCalendar, PiNotepad, PiSealCheck, PiSealQuestion, PiXLight } from "react-icons/pi";
 import { Divider, Dialog, DialogContent, DialogTitle, Slide } from "@mui/material";
 import { format } from "timeago.js";
@@ -15,11 +10,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 
 const Task = ({ open, setOpen }) => {
   /////////////////////////////////////// VARIABLES //////////////////////////////////////
-  const { currentTask: task, isFetching, error } = useSelector((state) => state.task);
-
-  /////////////////////////////////////// STATES //////////////////////////////////////
-
-  /////////////////////////////////////// USE EFFECTS //////////////////////////////////////
+  const { currentTask: task } = useSelector((state) => state.task);
 
   /////////////////////////////////////// FUNCTIONS //////////////////////////////////////
   const handleClose = () => {
@@ -33,7 +24,7 @@ const Task = ({ open, setOpen }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="md"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-end">

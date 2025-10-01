@@ -1,9 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import React, { useEffect } from "react";
 import { getLead } from "../../../redux/action/lead";
-import { createRefundApproval } from "../../../redux/action/approval";
-import { useDispatch, useSelector } from "react-redux";
-import { Loader } from "../../../utils";
 import Topbar from "./Topbar";
 import { Table } from "../../../Components";
 import { Tooltip } from "@mui/material";
@@ -15,10 +11,6 @@ import DeleteModal from "./DeleteModal";
 const Refund = () => {
 
   /////////////////////////////////////////// VARIABLES //////////////////////////////////////////// 
-  const { refunds, error, isFetching } = useSelector(state => state.refund)
-  const { leadId } = useParams()
-  const dispatch = useDispatch()
-
   const columns = [
     {
       field: "uid",
@@ -88,20 +80,17 @@ const Refund = () => {
       renderCell: (params) => (
         <div className="flex gap-[10px] items-center transition-all">
           <Tooltip placement="top" title="Delete">
-            <PiTrashLight
-              onClick={() => handleOpenDeleteModal(params.row?._id)}
-              className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
-            />
+            <span>
+              <PiTrashLight
+                onClick={() => handleOpenDeleteModal(params.row?._id)}
+                className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
+              />
+            </span>
           </Tooltip>
         </div>
       ),
     },
   ];
-
-  /////////////////////////////////////////// STATES //////////////////////////////////////////// 
-  const [openDeleteModal, setOpenDeleteModal] = useState(false);
-  const [selectedRefundId, setSelectedRefundId] = useState(null);
-
 
   /////////////////////////////////////////// USE EFFECTS //////////////////////////////////////////// 
   useEffect(() => {

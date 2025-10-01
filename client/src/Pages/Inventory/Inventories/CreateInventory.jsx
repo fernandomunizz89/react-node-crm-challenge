@@ -1,9 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createInventory } from "../../../redux/action/inventory";
-import { Clear, UploadFile } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
-import { Upload } from "../../../utils";
 import { deleteAllImagesReducer } from "../../../redux/reducer/upload";
 import {
   Divider,
@@ -15,9 +13,8 @@ import {
   TextField,
   Autocomplete,
 } from "@mui/material";
-import { PiImages, PiNotepad, PiUser, PiXLight } from "react-icons/pi";
+import { PiNotepad, PiUser, PiXLight } from "react-icons/pi";
 import { pakistanCities } from "../../../constant";
-import { Loader } from "../../../utils";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -25,14 +22,10 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 
 const CreateInventory = ({ open, setOpen, scroll }) => {
   //////////////////////////////////////// VARIABLES ////////////////////////////////////
-  let today = new Date();
-  let time = today.toLocaleTimeString();
-  let date = today.toLocaleDateString();
-  let dateTime = date + "  " + time;
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { isFetching: projectsFetching, projects } = useSelector((state) => state.project);
+  const { projects } = useSelector((state) => state.project);
   const { isFetching } = useSelector((state) => state.inventory);
   const InventoryinitialState = {
     project: "",
@@ -49,9 +42,6 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
 
   //////////////////////////////////////// STATES ////////////////////////////////////
   const [inventoryData, setInventoryData] = useState(InventoryinitialState);
-
-  //////////////////////////////////////// USE EFFECTS ////////////////////////////////
- 
 
   //////////////////////////////////////// FUNCTIONS //////////////////////////////////
   const handleSubmit = (e) => {
@@ -84,7 +74,7 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="md"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -102,71 +92,73 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
             <Divider />
             <div className="flex flex-col gap-2 p-3 text-gray-500">
               <table className="mt-4">
-                <tr>
-                  <td className="pb-4 text-lg">Seller Email Address </td>
-                  <td className="pb-4">
-                    <TextField
-                      value={inventoryData.sellerEmail}
-                      onChange={(e) => handleChange("sellerEmail", e.target.value)}
-                      fullWidth
-                      size="small"
-                      placeholder="Optional"
-                      type="text"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="pb-4 text-lg">Seller Phone Number </td>
-                  <td className="pb-4">
-                    <TextField
-                      value={inventoryData.sellerPhone}
-                      onChange={(e) => handleChange("sellerPhone", e.target.value)}
-                      fullWidth
-                      size="small"
-                      type="number"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="pb-4 text-lg">Seller Name </td>
-                  <td className="pb-4">
-                    <TextField
-                      fullWidth
-                      value={inventoryData.sellerName}
-                      onChange={(e) => handleChange("sellerName", e.target.value)}
-                      size="small"
-                      type="text"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="pb-4 text-lg">Seller Company Name </td>
-                  <td className="pb-4">
-                    <TextField
-                      value={inventoryData.sellerCompamyName}
-                      onChange={(e) => handleChange("sellerCompamyName", e.target.value)}
-                      fullWidth
-                      size="small"
-                      type="text"
-                      placeholder="Optional"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className="pb-4 text-lg">Seller City </td>
-                  <td className="pb-4">
-                    <Autocomplete
-                      size="small"
-                      disablePortal={false}
-                      options={pakistanCities}
-                      value={inventoryData.sellerCity}
-                      getOptionLabel={(top) => top}
-                      onChange={(e, city) => handleChange('sellerCity', city)}
-                      className="w-full"
-                      renderInput={(params) => <TextField   {...params} autoComplete="false" fullWidth />}
-                    />
-                  </td>
-                </tr>
+                <tbody>
+                  <tr>
+                    <td className="pb-4 text-lg">Seller Email Address </td>
+                    <td className="pb-4">
+                      <TextField
+                        value={inventoryData.sellerEmail}
+                        onChange={(e) => handleChange("sellerEmail", e.target.value)}
+                        fullWidth
+                        size="small"
+                        placeholder="Optional"
+                        type="text"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pb-4 text-lg">Seller Phone Number </td>
+                    <td className="pb-4">
+                      <TextField
+                        value={inventoryData.sellerPhone}
+                        onChange={(e) => handleChange("sellerPhone", e.target.value)}
+                        fullWidth
+                        size="small"
+                        type="number"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pb-4 text-lg">Seller Name </td>
+                    <td className="pb-4">
+                      <TextField
+                        fullWidth
+                        value={inventoryData.sellerName}
+                        onChange={(e) => handleChange("sellerName", e.target.value)}
+                        size="small"
+                        type="text"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pb-4 text-lg">Seller Company Name </td>
+                    <td className="pb-4">
+                      <TextField
+                        value={inventoryData.sellerCompamyName}
+                        onChange={(e) => handleChange("sellerCompamyName", e.target.value)}
+                        fullWidth
+                        size="small"
+                        type="text"
+                        placeholder="Optional"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pb-4 text-lg">Seller City </td>
+                    <td className="pb-4">
+                      <Autocomplete
+                        size="small"
+                        disablePortal={false}
+                        options={pakistanCities}
+                        value={inventoryData.sellerCity}
+                        getOptionLabel={(top) => top}
+                        onChange={(e, city) => handleChange('sellerCity', city)}
+                        className="w-full"
+                        renderInput={(params) => <TextField   {...params} autoComplete="false" fullWidth />}
+                      />
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -177,68 +169,70 @@ const CreateInventory = ({ open, setOpen, scroll }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Project </td>
-                <td className="pb-4">
-                  <Autocomplete
-                    size="small"
-                    disablePortal={false}
-                    options={projects}
-                    value={inventoryData.project}
-                    getOptionLabel={(project) => project.title ? project.title : project}
-                    onChange={(e, project) => handleChange('project', project.title)}
-                    className="w-full"
-                    renderInput={(params) => <TextField   {...params} autoComplete="false" fullWidth />}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Property Number </td>
-                <td className="pb-4">
-                  <TextField
-                    value={inventoryData.propertyNumber}
-                    onChange={(e) => handleChange("propertyNumber", e.target.value)}
-                    size="small"
-                    placeholder="Plot/Shop/Appartment etc. No."
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Property Street Number </td>
-                <td className="pb-4">
-                  <TextField
-                    value={inventoryData.propertyStreetNumber}
-                    onChange={(e) => handleChange("propertyStreetNumber", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Price </td>
-                <td className="pb-4">
-                  <TextField
-                    value={inventoryData.price}
-                    onChange={(e) => handleChange("price", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="text-lg pt-1 flex flex-col justify-start">Remarks </td>
-                <td>
-                  <TextField
-                    value={inventoryData.remarks}
-                    onChange={(e) => handleChange("remarks", e.target.value)}
-                    size="small"
-                    multiline
-                    rows={4}
-                    fullWidth
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">Project </td>
+                  <td className="pb-4">
+                    <Autocomplete
+                      size="small"
+                      disablePortal={false}
+                      options={projects}
+                      value={inventoryData.project}
+                      getOptionLabel={(project) => project.title ? project.title : project}
+                      onChange={(e, project) => handleChange('project', project.title)}
+                      className="w-full"
+                      renderInput={(params) => <TextField   {...params} autoComplete="false" fullWidth />}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Property Number </td>
+                  <td className="pb-4">
+                    <TextField
+                      value={inventoryData.propertyNumber}
+                      onChange={(e) => handleChange("propertyNumber", e.target.value)}
+                      size="small"
+                      placeholder="Plot/Shop/Appartment etc. No."
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Property Street Number </td>
+                  <td className="pb-4">
+                    <TextField
+                      value={inventoryData.propertyStreetNumber}
+                      onChange={(e) => handleChange("propertyStreetNumber", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Price </td>
+                  <td className="pb-4">
+                    <TextField
+                      value={inventoryData.price}
+                      onChange={(e) => handleChange("price", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="text-lg pt-1 flex flex-col justify-start">Remarks </td>
+                  <td>
+                    <TextField
+                      value={inventoryData.remarks}
+                      onChange={(e) => handleChange("remarks", e.target.value)}
+                      size="small"
+                      multiline
+                      rows={4}
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

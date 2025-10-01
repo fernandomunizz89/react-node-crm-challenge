@@ -56,148 +56,150 @@ const FilterDrawer = ({ open, setOpen, setIsFiltered }) => {
         </div>
         <div className="p-4 flex flex-col gap-4">
           <table>
-            <tr>
-              <div className="flex flex-col gap-2">
-                <div>Staff : </div>
-                <Select
-                  name="staff"
-                  type="text"
-                  onChange={(e) => handleChange('staff', e.target.value)}
-                  size="small"
-                  fullWidth>
-                  <MenuItem value={''} >None</MenuItem>
-                  {employees.map((employee, index) => (
-                    <MenuItem value={employee.username} key={index}>{employee.username}{" "}</MenuItem>
-                  ))}
-                </Select>
-              </div>
-            </tr>
-            <tr>
-              <div className="pt-5 flex flex-col">
-                <div>Date : </div>
-                <div className="flex gap-3">
-                  <div>
-                    <LocalizationProvider dateAdapter={AdapterDayjs}>
-                      <DemoContainer components={["DesktopDatePicker"]}>
-                        <DesktopDatePicker
-                          slotProps={{ textField: { size: "small", maxWidth: 200 } }}
-                          onChange={(date) => handleChange("startindDate", date.$d)}
-                          label="From"
-                        />
-                      </DemoContainer>
-                    </LocalizationProvider>
-                  </div>
+            <tbody>
+              <tr>
+                <div className="flex flex-col gap-2">
+                  <div>Staff : </div>
+                  <Select
+                    name="staff"
+                    type="text"
+                    onChange={(e) => handleChange('staff', e.target.value)}
+                    size="small"
+                    fullWidth>
+                    <MenuItem value={''} >None</MenuItem>
+                    {employees.map((employee, index) => (
+                      <MenuItem value={employee.username} key={index}>{employee.username}{" "}</MenuItem>
+                    ))}
+                  </Select>
+                </div>
+              </tr>
+              <tr>
+                <div className="pt-5 flex flex-col">
+                  <div>Date : </div>
+                  <div className="flex gap-3">
+                    <div>
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DemoContainer components={["DesktopDatePicker"]}>
+                          <DesktopDatePicker
+                            slotProps={{ textField: { size: "small", maxWidth: 200 } }}
+                            onChange={(date) => handleChange("startindDate", date.$d)}
+                            label="From"
+                          />
+                        </DemoContainer>
+                      </LocalizationProvider>
+                    </div>
 
-                  <div>
-                    <LocalizationProvider dateAdapter={AdapterDayjs}>
-                      <DemoContainer components={["DesktopDatePicker"]}>
-                        <DesktopDatePicker
-                          className="w-3/6"
-                          label="To"
-                          onChange={(date) => handleChange("endingDate", date.$d)}
-                          slotProps={{ textField: { size: "small" } }}
-                        />
-                      </DemoContainer>
-                    </LocalizationProvider>
+                    <div>
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DemoContainer components={["DesktopDatePicker"]}>
+                          <DesktopDatePicker
+                            className="w-3/6"
+                            label="To"
+                            onChange={(date) => handleChange("endingDate", date.$d)}
+                            slotProps={{ textField: { size: "small" } }}
+                          />
+                        </DemoContainer>
+                      </LocalizationProvider>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </tr>
+              </tr>
 
-            <tr>
-              <div className="flex flex-col gap-2 pt-5">
-                <div>Net Woth : </div>
-                <div className="flex gap-3">
-                  <div>
-                    <TextField
-                      label="Minimum"
-                      type="number"
-                      size="small"
-                      value={filters.minNet}
-                      onChange={(e) => handleChange('minNet', e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <TextField
-                      label="Maximum"
-                      type="number"
-                      size="small"
-                      value={filters.maxNet}
-                      onChange={(e) => handleChange('maxNet', e.target.value)}
-                    />
+              <tr>
+                <div className="flex flex-col gap-2 pt-5">
+                  <div>Net Woth : </div>
+                  <div className="flex gap-3">
+                    <div>
+                      <TextField
+                        label="Minimum"
+                        type="number"
+                        size="small"
+                        value={filters.minNet}
+                        onChange={(e) => handleChange('minNet', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <TextField
+                        label="Maximum"
+                        type="number"
+                        size="small"
+                        value={filters.maxNet}
+                        onChange={(e) => handleChange('maxNet', e.target.value)}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </tr>
+              </tr>
 
-            <tr>
-              <div className="flex flex-col gap-2 pt-5">
-                <div>Recieving Amount : </div>
-                <div className="flex gap-3">
-                  <div>
-                    <TextField
-                      label="Minimum"
-                      type="number"
-                      size="small"
-                      value={filters.minReceived}
-                      onChange={(e) => handleChange('minReceived', e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <TextField
-                      label="Maximum"
-                      type="number"
-                      size="small"
-                      value={filters.maxReceived}
-                      onChange={(e) => handleChange('maxReceived', e.target.value)}
-                    />
+              <tr>
+                <div className="flex flex-col gap-2 pt-5">
+                  <div>Recieving Amount : </div>
+                  <div className="flex gap-3">
+                    <div>
+                      <TextField
+                        label="Minimum"
+                        type="number"
+                        size="small"
+                        value={filters.minReceived}
+                        onChange={(e) => handleChange('minReceived', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <TextField
+                        label="Maximum"
+                        type="number"
+                        size="small"
+                        value={filters.maxReceived}
+                        onChange={(e) => handleChange('maxReceived', e.target.value)}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </tr>
+              </tr>
 
-            <tr>
-              <div className="flex flex-col gap-2 pt-5">
-                <div>Profit : </div>
-                <div className="flex gap-3">
-                  <div>
-                    <TextField
-                      label="Minimum"
-                      type="number"
-                      size="small"
-                      value={filters.minProfit}
-                      onChange={(e) => handleChange('minProfit', e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <TextField
-                      label="Maximum"
-                      type="number"
-                      size="small"
-                      value={filters.maxProfit}
-                      onChange={(e) => handleChange('maxProfit', e.target.value)}
-                    />
+              <tr>
+                <div className="flex flex-col gap-2 pt-5">
+                  <div>Profit : </div>
+                  <div className="flex gap-3">
+                    <div>
+                      <TextField
+                        label="Minimum"
+                        type="number"
+                        size="small"
+                        value={filters.minProfit}
+                        onChange={(e) => handleChange('minProfit', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <TextField
+                        label="Maximum"
+                        type="number"
+                        size="small"
+                        value={filters.maxProfit}
+                        onChange={(e) => handleChange('maxProfit', e.target.value)}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </tr>
+              </tr>
 
-            <tr>
-              <div className="flex flex-col gap-2 pt-5">
-                <div>Type of Payment : </div>
-                <Select
-                  onChange={(e) => handleChange('top', e.target.value)}
-                  name="top"
-                  type="text"
-                  size="small"
-                  fullWidth
-                >
-                  <MenuItem value="cash">Cash</MenuItem>
-                  <MenuItem value="cheque">Cheque</MenuItem>
-                  <MenuItem value="card">Card</MenuItem>
-                </Select>
-              </div>
-            </tr>
+              <tr>
+                <div className="flex flex-col gap-2 pt-5">
+                  <div>Type of Payment : </div>
+                  <Select
+                    onChange={(e) => handleChange('top', e.target.value)}
+                    name="top"
+                    type="text"
+                    size="small"
+                    fullWidth
+                  >
+                    <MenuItem value="cash">Cash</MenuItem>
+                    <MenuItem value="cheque">Cheque</MenuItem>
+                    <MenuItem value="card">Card</MenuItem>
+                  </Select>
+                </div>
+              </tr>
+            </tbody>
           </table>
           <div className="flex gap-4 justify-end">
             <button

@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import {
-  Divider,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -10,11 +8,8 @@ import {
   DialogActions,
   TextField,
 } from "@mui/material";
-import { PiUser, PiXLight } from "react-icons/pi";
-import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { PiXLight } from "react-icons/pi";
 import { updateEvent } from "../../../redux/action/event";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -24,7 +19,6 @@ const Update = ({ setOpen, open, event }) => {
   //////////////////////////////////////// VARIABLES ////////////////////////////////////
   const dispatch = useDispatch();
   const { isFetching } = useSelector((state) => state.event);
-  let initialEventState = { title: "", description: "", start: "", end: "" };
 
   //////////////////////////////////////// STATES ////////////////////////////////////
   const [eventData, setEventData] = useState(event);
@@ -56,7 +50,7 @@ const Update = ({ setOpen, open, event }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="md"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -68,55 +62,57 @@ const Update = ({ setOpen, open, event }) => {
         <DialogContent>
           <div className="flex flex-col gap-2 p-3 text-gray-500 font-primary">
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">Title </td>
-                <td className="pb-4">
-                  <TextField
-                    name="title"
-                    value={eventData?.title}
-                    onChange={(e) => handleChange("title", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Description </td>
-                <td className="pb-4">
-                  <TextField
-                    name="description"
-                    value={eventData?.description}
-                    onChange={(e) => handleChange("description", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Starting Date </td>
-                <td className="pb-4">
-                  <TextField
-                    type="date"
-                    value={eventData?.start}
-                    onChange={(e) => handleChange("start", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">Title </td>
+                  <td className="pb-4">
+                    <TextField
+                      name="title"
+                      value={eventData?.title}
+                      onChange={(e) => handleChange("title", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Description </td>
+                  <td className="pb-4">
+                    <TextField
+                      name="description"
+                      value={eventData?.description}
+                      onChange={(e) => handleChange("description", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Starting Date </td>
+                  <td className="pb-4">
+                    <TextField
+                      type="date"
+                      value={eventData?.start}
+                      onChange={(e) => handleChange("start", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
 
-              <tr>
-                <td className="pb-4 text-lg">Ending Date </td>
-                <td className="pb-4">
-                  <TextField
-                    type="date"
-                    value={eventData?.end}
-                    onChange={(e) => handleChange("end", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Ending Date </td>
+                  <td className="pb-4">
+                    <TextField
+                      type="date"
+                      value={eventData?.end}
+                      onChange={(e) => handleChange("end", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

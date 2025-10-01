@@ -83,8 +83,10 @@ function CashBook() {
           {
             loggedUser?.role != 'employee' &&
             <Tooltip arrow placement="top" title="Delete">
-              <PiTrashThin onClick={() => handleOpenDeleteModal(params.row._id)} className="text-red-500 text-[23px] cursor-pointer" />
-            </Tooltip>
+              <span>
+                <PiTrashThin onClick={() => handleOpenDeleteModal(params.row._id)} className="text-red-500 text-[23px] cursor-pointer" />
+              </span>
+          </Tooltip>
           }
         </div>
       ),

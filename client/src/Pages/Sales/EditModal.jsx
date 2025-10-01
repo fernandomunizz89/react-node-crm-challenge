@@ -1,4 +1,3 @@
-import { Close } from "@mui/icons-material";
 import {
   Dialog,
   DialogActions,
@@ -7,10 +6,8 @@ import {
   Divider,
   Slide,
   TextField,
-  Autocomplete,
 } from "@mui/material";
-import { useEffect, useState } from "react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { updateSale } from "../../redux/action/sale";
 import { PiNotepad, PiXLight } from "react-icons/pi";
@@ -33,8 +30,8 @@ const EditModal = ({ open, setOpen }) => {
     top: "",
   };
   const dispatch = useDispatch();
-  const { currentSale: sale, isFetching } = useSelector((state) => state.sale);
-  const { clients, employees } = useSelector((state) => state.user);
+  const { currentSale: sale } = useSelector((state) => state.sale);
+  const { employees } = useSelector((state) => state.user);
 
   //////////////////////////////////////// STATES ///////////////////////////////////
   const [saleData, setSaleData] = useState(sale);
@@ -74,7 +71,7 @@ const EditModal = ({ open, setOpen }) => {
       TransitionComponent={Transition}
       keepMounted
       onClose={handleClose}
-      fullWidth="sm"
+      fullWidth
       maxWidth="sm"
       aria-describedby="alert-dialog-slide-description">
       <DialogTitle className="flex items-center justify-between">
@@ -91,90 +88,92 @@ const EditModal = ({ open, setOpen }) => {
           </div>
           <Divider />
           <table className="mt-4">
-            <tr>
-              <td className="pb-4 text-lg">Staff </td>
-              <td className="pb-4">
-                <CFormSelect
-                  size="sm"
-                  onChange={(e) => handleChange("staff", e.target.value)}
-                  value={saleData?.staff}
-                  name="staff"
-                  className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                  {employees?.map((employee) => (
-                    <option className="capitalize" value={employee.username}>
-                      {employee.username}
-                    </option>
-                  ))}
-                </CFormSelect>
-              </td>
-            </tr>
-            <tr>
-              <td className="pb-4 text-lg">Client Name </td>
-              <td className="pb-4">
-                <TextField
-                  onChange={(e) => handleChange("clientName", e.target.value)}
-                  value={saleData?.clientName}
-                  name="clientName"
-                  size="small"
-                  fullWidth
-                />
-              </td>
-            </tr>
-            <tr>
-              <td className="pb-4 text-lg">Net Worth </td>
-              <td className="pb-4">
-                <TextField
-                  onChange={(e) => handleChange("net", e.target.value)}
-                  value={saleData?.net}
-                  name="net"
-                  size="small"
-                  type="number"
-                  fullWidth
-                />
-              </td>
-            </tr>
-            <tr>
-              <td className="pb-4 text-lg">Recieved </td>
-              <td className="pb-4">
-                <TextField
-                  onChange={(e) => handleChange("received", e.target.value)}
-                  value={saleData?.received}
-                  name="received"
-                  size="small"
-                  type="number"
-                  fullWidth
-                />
-              </td>
-            </tr>
-            <tr>
-              <td className="pb-4 text-lg">Profit </td>
-              <td className="pb-4">
-                <TextField
-                  onChange={handleChange}
-                  value={saleData?.net - saleData?.received}
-                  name="profit"
-                  size="small"
-                  type="number"
-                  disabled
-                  fullWidth
-                />
-              </td>
-            </tr>
-            <tr>
-              <td className="pb-4 text-lg">Type of Payment </td>
-              <td className="pb-4">
-                <CFormSelect
-                  size="sm"
-                  onChange={(e) => handleChange("top", e.target.value)}
-                  value={saleData?.top}
-                  name="top"
-                  className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
-                  <option value="cash">Cash</option>
-                  <option value="card">Card</option>
-                  <option value="cheque">Cheque</option>
-                </CFormSelect>
-              </td>
-            </tr>
+            <tbody>
+              <tr>
+                <td className="pb-4 text-lg">Staff </td>
+                <td className="pb-4">
+                  <CFormSelect
+                    size="sm"
+                    onChange={(e) => handleChange("staff", e.target.value)}
+                    value={saleData?.staff}
+                    name="staff"
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    {employees?.map((employee) => (
+                      <option key={employee._id} className="capitalize" value={employee.username}>
+                        {employee.username}
+                      </option>
+                    ))}
+                  </CFormSelect>
+                </td>
+              </tr>
+              <tr>
+                <td className="pb-4 text-lg">Client Name </td>
+                <td className="pb-4">
+                  <TextField
+                    onChange={(e) => handleChange("clientName", e.target.value)}
+                    value={saleData?.clientName}
+                    name="clientName"
+                    size="small"
+                    fullWidth
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td className="pb-4 text-lg">Net Worth </td>
+                <td className="pb-4">
+                  <TextField
+                    onChange={(e) => handleChange("net", e.target.value)}
+                    value={saleData?.net}
+                    name="net"
+                    size="small"
+                    type="number"
+                    fullWidth
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td className="pb-4 text-lg">Recieved </td>
+                <td className="pb-4">
+                  <TextField
+                    onChange={(e) => handleChange("received", e.target.value)}
+                    value={saleData?.received}
+                    name="received"
+                    size="small"
+                    type="number"
+                    fullWidth
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td className="pb-4 text-lg">Profit </td>
+                <td className="pb-4">
+                  <TextField
+                    onChange={handleChange}
+                    value={saleData?.net && saleData?.received ? saleData.net - saleData.received : ""}
+                    name="profit"
+                    size="small"
+                    type="number"
+                    disabled
+                    fullWidth
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td className="pb-4 text-lg">Type of Payment </td>
+                <td className="pb-4">
+                  <CFormSelect
+                    size="sm"
+                    onChange={(e) => handleChange("top", e.target.value)}
+                    value={saleData?.top}
+                    name="top"
+                    className="border-[1px] p-2 rounded-md w-full border-[#c1c1c1] cursor-pointer text-black">
+                    <option value="cash">Cash</option>
+                    <option value="card">Card</option>
+                    <option value="cheque">Cheque</option>
+                  </CFormSelect>
+                </td>
+              </tr>
+            </tbody>
           </table>
         </div>
       </DialogContent>

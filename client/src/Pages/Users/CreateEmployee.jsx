@@ -1,8 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createEmployee } from "../../redux/action/user";
-import { useNavigate } from "react-router-dom";
-import Topbar from "./Topbar";
 import {
   Divider,
   Dialog,
@@ -11,13 +9,8 @@ import {
   Slide,
   DialogActions,
   TextField,
-  FormGroup,
-  FormControlLabel,
-  Checkbox,
 } from "@mui/material";
 import { PiNotepad, PiXLight } from "react-icons/pi";
-import { CFormSelect } from "@coreui/react";
-import { pakistanCities } from "../../constant";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -38,8 +31,6 @@ const CreateUser = ({ open, setOpen, scroll }) => {
 
   //////////////////////////////////////// STATES /////////////////////////////////////
   const [employeeData, setEmployeeData] = useState(initialEmployeeState);
-
-  //////////////////////////////////////// USE EFFECTS /////////////////////////////////////
 
   //////////////////////////////////////// FUNCTIONS /////////////////////////////////////
   const handleSubmit = (e) => {
@@ -68,7 +59,7 @@ const CreateUser = ({ open, setOpen, scroll }) => {
         TransitionComponent={Transition}
         keepMounted
         onClose={handleClose}
-        fullWidth="sm"
+        fullWidth
         maxWidth="sm"
         aria-describedby="alert-dialog-slide-description">
         <DialogTitle className="flex items-center justify-between">
@@ -85,75 +76,77 @@ const CreateUser = ({ open, setOpen, scroll }) => {
             </div>
             <Divider />
             <table className="mt-4">
-              <tr>
-                <td className="pb-4 text-lg">First Name </td>
-                <td className="pb-4">
-                  <TextField
-                    size="small"
-                    fullWidth
-                    value={employeeData.firstName}
-                    onChange={(e) => handleChange('firstName', e.target.value)}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Last Name </td>
-                <td className="pb-4">
-                  <TextField
-                    size="small"
-                    fullWidth
-                    value={employeeData.lastName}
-                    onChange={(e) => handleChange('lastName', e.target.value)}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">User Name </td>
-                <td className="pb-4">
-                  <TextField
-                    size="small"
-                    fullWidth
-                    value={employeeData.username}
-                    onChange={(e) => handleChange('username', e.target.value)}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="pb-4 text-lg">Email </td>
-                <td className="pb-4">
-                  <TextField
-                    size="small"
-                    fullWidth
-                    placeholder="Optional"
-                    value={employeeData.email}
-                    onChange={(e) => handleChange('email', e.target.value)}
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="flex items-start pt-2 text-lg">Password </td>
-                <td className="pb-4">
-                  <TextField
-                    type="password"
-                    value={employeeData.password}
-                    onChange={(e) => handleChange("password", e.target.value)}
-                    size="small"
-                    fullWidth
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td className="flex items-start pt-2 text-lg">Phone </td>
-                <td className="pb-4">
-                  <TextField
-                    type="number"
-                    size="small"
-                    value={employeeData.phone}
-                    onChange={(e) => handleChange("phone", e.target.value)}
-                    fullWidth
-                  />
-                </td>
-              </tr>
+              <tbody>
+                <tr>
+                  <td className="pb-4 text-lg">First Name </td>
+                  <td className="pb-4">
+                    <TextField
+                      size="small"
+                      fullWidth
+                      value={employeeData.firstName}
+                      onChange={(e) => handleChange('firstName', e.target.value)}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Last Name </td>
+                  <td className="pb-4">
+                    <TextField
+                      size="small"
+                      fullWidth
+                      value={employeeData.lastName}
+                      onChange={(e) => handleChange('lastName', e.target.value)}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">User Name </td>
+                  <td className="pb-4">
+                    <TextField
+                      size="small"
+                      fullWidth
+                      value={employeeData.username}
+                      onChange={(e) => handleChange('username', e.target.value)}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="pb-4 text-lg">Email </td>
+                  <td className="pb-4">
+                    <TextField
+                      size="small"
+                      fullWidth
+                      placeholder="Optional"
+                      value={employeeData.email}
+                      onChange={(e) => handleChange('email', e.target.value)}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="flex items-start pt-2 text-lg">Password </td>
+                  <td className="pb-4">
+                    <TextField
+                      type="password"
+                      value={employeeData.password}
+                      onChange={(e) => handleChange("password", e.target.value)}
+                      size="small"
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="flex items-start pt-2 text-lg">Phone </td>
+                  <td className="pb-4">
+                    <TextField
+                      type="number"
+                      size="small"
+                      value={employeeData.phone}
+                      onChange={(e) => handleChange("phone", e.target.value)}
+                      fullWidth
+                    />
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </DialogContent>

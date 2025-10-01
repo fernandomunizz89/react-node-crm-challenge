@@ -205,26 +205,29 @@ function Inventory() {
           {
             loggedUser?.role != 'employee' &&
             <Tooltip arrow placement="top" title="Delete">
-              {" "}
-              <PiTrashLight
-                onClick={() => handleOpenDeleteModal(params.row._id)}
-                className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
-              />
+              <span>
+                <PiTrashLight
+                  onClick={() => handleOpenDeleteModal(params.row._id)}
+                  className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
+                />
+              </span>
             </Tooltip>
           }
           <Tooltip arrow placement="top" title="Edit">
-            {" "}
-            <CiEdit onClick={() => handleOpenEditModal(params.row)} className="cursor-pointer text-green-500 text-[23px] hover:text-green-600" />
+            <span>
+              <CiEdit onClick={() => handleOpenEditModal(params.row)} className="cursor-pointer text-green-500 text-[23px] hover:text-green-600" />
+            </span>
           </Tooltip>
           <Tooltip arrow placement="top" title={params.row.isArchived ? "Un Archive" : "Archive"}>
-            {" "}
-            {
-              params.row.isArchived
-                ?
-                <PiArchiveLight onClick={() => handleUnArchive(params.row)} className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600" />
-                :
-                <PiArchiveBoxLight onClick={() => handleArchive(params.row)} className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600" />
-            }
+            <span>
+              {
+                params.row.isArchived
+                  ?
+                  <PiArchiveLight onClick={() => handleUnArchive(params.row)} className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600" />
+                  :
+                  <PiArchiveBoxLight onClick={() => handleArchive(params.row)} className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600" />
+              }
+            </span>
           </Tooltip>
         </div>
       ),

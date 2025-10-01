@@ -1,24 +1,17 @@
-import { Avatar, Divider, IconButton, Tooltip } from "@mui/material";
-import { useEffect, useState } from "react";
+import { Avatar, Divider, Tooltip } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Dropdown } from "@mui/base/Dropdown";
 import { Menu } from "@mui/base/Menu";
 import { MenuItem, menuItemClasses } from "@mui/base/MenuItem";
 import { styled } from "@mui/system";
 import { MenuButton } from "@mui/base/MenuButton";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import React from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { logout } from "../redux/action/user";
 import {
-  PiAlarm,
-  PiBell,
-  PiGear,
   PiKeyLight,
-  PiList,
-  PiListChecks,
   PiSignOutLight,
   PiTimerLight,
-  PiUserPlus,
 } from "react-icons/pi";
 import ChangePassword from "../Pages/Auth/ChangePassword";
 

@@ -3,17 +3,14 @@ import { Table } from "../../../Components";
 import Topbar from "./Topbar";
 import { useDispatch, useSelector } from "react-redux";
 import { getProjects, updateProject } from "../../../redux/action/project";
-import { Loader } from "../../../utils";
 import { getProjectReducer, getProjectsReducer } from "../../../redux/reducer/project";
 import { Tooltip } from "@mui/material";
 import { PiArchiveBoxLight, PiArchiveLight, PiTrashLight } from "react-icons/pi";
-import { IoOpenOutline } from "react-icons/io5";
 import { CiEdit } from "react-icons/ci";
 import DeleteProject from "./DeleteProject";
 import EditProject from "./EditProject";
 import ProjectFilter from "./ProjectFilter";
 import { format } from "timeago.js";
-import { Archive, Unarchive } from "@mui/icons-material";
 
 function Projects() {
   ////////////////////////////////////// VARIABLES //////////////////////////////
@@ -109,33 +106,36 @@ function Projects() {
           {
             loggedUser?.role != 'employee' &&
             <Tooltip arrow placement="top" title="Delete">
-              {" "}
-              <PiTrashLight
-                onClick={() => handleOpenDeleteModal(params.row?._id)}
-                className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
-              />
-            </Tooltip>
+              <span>
+                <PiTrashLight
+                  onClick={() => handleOpenDeleteModal(params.row?._id)}
+                  className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
+                />
+            </span>
+          </Tooltip>
           }
           <Tooltip arrow placement="top" title="Edit">
-            {" "}
-            <CiEdit
-              onClick={() => handleOpenEditModal(params.row)}
-              className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
-            />
+            <span>
+              <CiEdit
+                onClick={() => handleOpenEditModal(params.row)}
+                className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
+              />
+            </span>
           </Tooltip>
           <Tooltip arrow placement="top" title={params.row.isArchived ? "Un Archive" : "Archive"}>
-            {" "}
-            {params.row.isArchived ? (
-              <PiArchiveLight
-                onClick={() => handleUnArchive(params.row)}
-                className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600"
-              />
-            ) : (
-              <PiArchiveBoxLight
-                onClick={() => handleArchive(params.row)}
-                className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600"
-              />
-            )}
+            <span>
+              {params.row.isArchived ? (
+                <PiArchiveLight
+                  onClick={() => handleUnArchive(params.row)}
+                  className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600"
+                />
+              ) : (
+                <PiArchiveBoxLight
+                  onClick={() => handleArchive(params.row)}
+                  className="cursor-pointer text-amber-500 text-[23px] hover:text-amber-600"
+                />
+              )}
+            </span>
           </Tooltip>
         </div>
       ),
@@ -203,7 +203,6 @@ function Projects() {
 
   return (
     <div className="w-full h-fit bg-inherit flex flex-col">
-      <EditProject scroll={scroll} openEdit={openEditModal} setOpenEdit={setOpenEditModal} />
       <EditProject scroll={scroll} open={openEditModal} setOpen={setOpenEditModal} />
       <DeleteProject open={openDeleteModal} setOpen={setOpenDeleteModal} projectId={selectedProjectId} />
       <Topbar options={options} setOptions={setOptions} openFilters={openFilters} setOpenFilters={setOpenFilters} isFiltered={isFiltered} setIsFiltered={setIsFiltered} />

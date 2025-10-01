@@ -78,18 +78,20 @@ const Employees = memo(() => {
       renderCell: (params) => (
         <div className="flex gap-[10px]">
           <Tooltip placement="top" title="Delete" arrow>
-            {" "}
-            <PiTrashLight
-              onClick={() => handleOpenDeleteModal(params.row._id)}
-              className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
-            />
+            <span>
+              <PiTrashLight
+                onClick={() => handleOpenDeleteModal(params.row._id)}
+                className="cursor-pointer text-red-500 text-[23px] hover:text-red-400"
+              />
+            </span>
           </Tooltip>
           <Tooltip placement="top" title="Edit" arrow>
-            {" "}
-            <CiEdit
-              onClick={() => handleOpenEditModal(params.row)}
-              className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
-            />
+            <span>
+              <CiEdit
+                onClick={() => handleOpenEditModal(params.row)}
+                className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
+              />
+            </span>
           </Tooltip>
         </div>
       ),
