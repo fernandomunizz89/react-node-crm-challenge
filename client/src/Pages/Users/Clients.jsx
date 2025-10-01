@@ -3,59 +3,19 @@ import Topbar from "./Topbar";
 import { Table } from "../../Components";
 import { useDispatch, useSelector } from "react-redux";
 import { getClients, getEmployeeClients } from "../../redux/action/user";
-import { Tooltip, styled } from "@mui/material";
+import { getUserReducer, getClientsReducer } from "../../redux/reducer/user";
+import { Tooltip } from "@mui/material";
 import { PiTrashLight } from "react-icons/pi";
-import { MenuItem, menuItemClasses } from "@mui/base";
-import Filter from "./Filter";
+import { CiEdit } from "react-icons/ci";
 import User from "./User";
 import DeleteClient from "./Delete";
+import EditClient from "./Edit";
 
-const blue = {
-  100: "#DAECFF",
-  200: "#99CCF3",
-  400: "#3399FF",
-  500: "#007FFF",
-  600: "#0072E5",
-  900: "#003A75",
-};
-
-const grey = {
-  50: "#f6f8fa",
-  100: "#eaeef2",
-  200: "#d0d7de",
-  300: "#afb8c1",
-  400: "#8c959f",
-  500: "#6e7781",
-  600: "#57606a",
-  700: "#424a53",
-  800: "#32383f",
-  900: "#24292f",
-};
-
-const StyledListbox = styled("ul")(
-  ({ theme }) => `
-      font-family: IBM Plex Sans, sans-serif;
-      font-size: 0.875rem;
-      box-sizing: border-box;
-      transition:all;
-      padding: 10px;
-      margin: 12px 0;
-      width: auto;
-      border-radius: 12px;
-      overflow: auto;
-      outline: 0px;
-      background: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-      border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
-      color: ${theme.palette.mode === "dark" ? grey[300] : grey[900]};
-      box-shadow: 0px 4px 30px ${theme.palette.mode === "dark" ? grey[900] : grey[200]};
-      z-index: 1;
-      `
-);
 
 const Clients = () => {
   ////////////////////////////////////// VARIABLES /////////////////////////////////////
   const dispatch = useDispatch();
-  const { clients, isFetching, error, loggedUser } = useSelector((state) => state.user);
+  const { clients, allClients, isFetching, error, loggedUser } = useSelector((state) => state.user);
   const columns = [
     {
       field: "uid",
@@ -118,27 +78,49 @@ const Clients = () => {
               </span>
             </Tooltip>
           }
+          <Tooltip placement="top" title="Edit" arrow>
+            <span>
+              <CiEdit
+                onClick={() => handleOpenEditModal(params.row)}
+                className="cursor-pointer text-green-500 text-[23px] hover:text-green-600"
+              />
+            </span>
+          </Tooltip>
         </div>
       ),
     },
   ];
 
   ////////////////////////////////////// STATES ////////////////////////////////////////
+  const [openEditModal, setOpenEditModal] = useState(false);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState("");
   const [openFilters, setOpenFilters] = useState(false);
+  const [isFiltered, setIsFiltered] = useState(false);
   const [openUser, setOpenUser] = useState(false);
 
   ////////////////////////////////////// USE EFFECTS ////////////////////////////////////
   useEffect(() => {
-    loggedUser.role == 'employee'
-      ?
-      dispatch(getEmployeeClients())
-      :
-      dispatch(getClients());
+    if (clients.length === 0) {
+      loggedUser.role == 'employee'
+        ?
+        dispatch(getEmployeeClients())
+        :
+        dispatch(getClients());
+    }
   }, []);
+  useEffect(() => {
+    if (!isFiltered) {
+      dispatch(getClientsReducer(allClients));
+    }
+  }, [isFiltered]);
 
   ////////////////////////////////////// FUNCTIONS //////////////////////////////////////////
+  const handleOpenEditModal = (client) => {
+    dispatch(getUserReducer(client));
+    setOpenEditModal(true);
+  };
+
   const handleOpenDeleteModal = (userId) => {
     setSelectedUserId(userId);
     setOpenDeleteModal(true);
@@ -147,11 +129,16 @@ const Clients = () => {
   return (
     <div className="w-full">
 
+      <EditClient open={openEditModal} setOpen={setOpenEditModal} />
       <DeleteClient open={openDeleteModal} setOpen={setOpenDeleteModal} userId={selectedUserId} />
-      <Filter open={openFilters} setOpen={setOpenFilters} />
       <User open={openUser} setOpen={setOpenUser} />
 
-      <Topbar />
+      <Topbar
+        openFilters={openFilters}
+        setOpenFilters={setOpenFilters}
+        isFiltered={isFiltered}
+        setIsFiltered={setIsFiltered}
+      />
       <Table
         rows={clients}
         columns={columns}

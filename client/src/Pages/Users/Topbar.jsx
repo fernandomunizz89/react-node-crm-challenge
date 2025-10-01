@@ -103,6 +103,14 @@ const Topbar = ({ setIsFiltered, isFiltered }) => {
 
         {showClientTopBar && showCreatePageTopBar && (
           <div className="flex items-center gap-2">
+            {
+              isFiltered &&
+              <Chip
+                label="Filtered"
+                onDelete={() => setIsFiltered(false)}
+                deleteIcon={<Close />}
+              />
+            }
             <div className="bg-[#ebf2f5] hover:bg-[#dfe6e8] p-1 pl-2 pr-2 rounded-md w-auto">
               <FormControl>
                 <Input
@@ -117,6 +125,16 @@ const Topbar = ({ setIsFiltered, isFiltered }) => {
                 />
               </FormControl>
             </div>
+            <Tooltip title="Filter" arrow placement="top">
+              <div
+                onClick={handleToggleFilters}
+                className={` p-2 rounded-md cursor-pointer ${openFilters
+                  ? "text-[#20aee3] bg-[#e4f1ff]"
+                  : "bg-[#ebf2f5] hover:bg-[#dfe6e8] text-[#a6b5bd]"
+                  }`}>
+                <FiFilter className="text-[25px] " />
+              </div>
+            </Tooltip>
             <div>
               <Tooltip title="Add New Client" placement="top" arrow>
                 <div onClick={handleOpenModal(setOpenClient, "body")}>

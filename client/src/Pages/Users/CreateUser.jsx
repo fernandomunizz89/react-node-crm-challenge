@@ -56,7 +56,15 @@ const CreateUser = ({ open, setOpen, scroll, userType = "employee" }) => {
   };
 
   const handleChange = (field, value) => {
-    setUserData((prevFilters) => ({ ...prevFilters, [field]: value }));
+    // Capitalize first letter of each word for firstName and lastName
+    let processedValue = value;
+    if (field === 'firstName' || field === 'lastName') {
+      processedValue = value
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(' ');
+    }
+    setUserData((prevFilters) => ({ ...prevFilters, [field]: processedValue }));
     clearError(field);
   };
 
