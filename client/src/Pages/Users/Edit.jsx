@@ -7,6 +7,7 @@ import {
   PiXLight,
 } from "react-icons/pi";
 import { Divider, Dialog, DialogContent, DialogTitle, Slide, DialogActions } from "@mui/material";
+import useEmployeeValidation from "../../hooks/useEmployeeValidation";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -26,6 +27,7 @@ const EditModal = ({ open, setOpen }) => {
 
   /////////////////////////////////////// STATES ///////////////////////////////////////
   const [employeeData, setEmployeeData] = useState(currentEmployee || initialEmployeeState);
+  const { errors, validateEmployee, clearError, clearAllErrors } = useEmployeeValidation();
 
   /////////////////////////////////////// USE EFFECT ///////////////////////////////////////
   useEffect(() => {
@@ -37,16 +39,23 @@ const EditModal = ({ open, setOpen }) => {
   /////////////////////////////////////// FUNCTIONS ///////////////////////////////////////
   const handleSubmit = (e) => {
     e.preventDefault();
+    
+    if (!validateEmployee(employeeData, false)) {
+      return;
+    }
+
     dispatch(updateUser(currentEmployee._id, employeeData, employeeData?.role));
     setOpen(false);
   };
 
   const handleInputChange = (field, value) => {
     setEmployeeData((prevFilters) => ({ ...prevFilters, [field]: value }));
+    clearError(field);
   };
 
   const handleClose = () => {
     setOpen(false);
+    clearAllErrors();
   };
 
   return (
@@ -82,6 +91,8 @@ const EditModal = ({ open, setOpen }) => {
                     fullWidth
                     value={employeeData?.firstName || ""}
                     onChange={(e) => handleInputChange("firstName", e.target.value)}
+                    error={!!errors.firstName}
+                    helperText={errors.firstName}
                   />
                 </td>
               </tr>
@@ -93,6 +104,8 @@ const EditModal = ({ open, setOpen }) => {
                     fullWidth
                     value={employeeData?.lastName || ""}
                     onChange={(e) => handleInputChange("lastName", e.target.value)}
+                    error={!!errors.lastName}
+                    helperText={errors.lastName}
                   />
                 </td>
               </tr>
@@ -105,6 +118,8 @@ const EditModal = ({ open, setOpen }) => {
                       placeholder="Optional"
                       value={employeeData?.email || ""}
                       onChange={(e) => handleInputChange('email', e.target.value)}
+                      error={!!errors.email}
+                      helperText={errors.email}
                     />
                   </td>
                 </tr>
@@ -116,6 +131,8 @@ const EditModal = ({ open, setOpen }) => {
                     fullWidth
                     value={employeeData?.username || ""}
                     onChange={(e) => handleInputChange("username", e.target.value)}
+                    error={!!errors.username}
+                    helperText={errors.username}
                   />
                 </td>
               </tr>
@@ -128,6 +145,8 @@ const EditModal = ({ open, setOpen }) => {
                     value={employeeData?.phone || ""}
                     onChange={(e) => handleInputChange("phone", e.target.value)}
                     fullWidth
+                    error={!!errors.phone}
+                    helperText={errors.phone}
                   />
                 </td>
               </tr>

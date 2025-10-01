@@ -11,6 +11,7 @@ import {
   TextField,
 } from "@mui/material";
 import { PiNotepad, PiXLight } from "react-icons/pi";
+import useEmployeeValidation from "../../hooks/useEmployeeValidation";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="down" ref={ref} {...props} />;
@@ -31,24 +32,29 @@ const CreateUser = ({ open, setOpen, scroll }) => {
 
   //////////////////////////////////////// STATES /////////////////////////////////////
   const [employeeData, setEmployeeData] = useState(initialEmployeeState);
+  const { errors, validateEmployee, clearError, clearAllErrors } = useEmployeeValidation();
 
   //////////////////////////////////////// FUNCTIONS /////////////////////////////////////
   const handleSubmit = (e) => {
     e.preventDefault();
-    const { firstName, lastName, username, password, phone, email } = employeeData
-    if (!firstName || !lastName || !username || !password || !phone  )
-      return alert("Make sure to provide all the fields")
+    
+    if (!validateEmployee(employeeData, true)) {
+      return;
+    }
+
     dispatch(createEmployee(employeeData, setOpen));
-    setEmployeeData(initialEmployeeState)
+    setEmployeeData(initialEmployeeState);
   };
 
   const handleChange = (field, value) => {
     setEmployeeData((prevFilters) => ({ ...prevFilters, [field]: value, }));
+    clearError(field);
   };
 
   const handleClose = () => {
     setOpen(false);
-    setEmployeeData(initialEmployeeState)
+    setEmployeeData(initialEmployeeState);
+    clearAllErrors();
   };
 
   return (
@@ -85,6 +91,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                       fullWidth
                       value={employeeData.firstName}
                       onChange={(e) => handleChange('firstName', e.target.value)}
+                      error={!!errors.firstName}
+                      helperText={errors.firstName}
                     />
                   </td>
                 </tr>
@@ -96,6 +104,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                       fullWidth
                       value={employeeData.lastName}
                       onChange={(e) => handleChange('lastName', e.target.value)}
+                      error={!!errors.lastName}
+                      helperText={errors.lastName}
                     />
                   </td>
                 </tr>
@@ -107,6 +117,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                       fullWidth
                       value={employeeData.username}
                       onChange={(e) => handleChange('username', e.target.value)}
+                      error={!!errors.username}
+                      helperText={errors.username}
                     />
                   </td>
                 </tr>
@@ -119,6 +131,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                       placeholder="Optional"
                       value={employeeData.email}
                       onChange={(e) => handleChange('email', e.target.value)}
+                      error={!!errors.email}
+                      helperText={errors.email}
                     />
                   </td>
                 </tr>
@@ -131,6 +145,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                       onChange={(e) => handleChange("password", e.target.value)}
                       size="small"
                       fullWidth
+                      error={!!errors.password}
+                      helperText={errors.password}
                     />
                   </td>
                 </tr>
@@ -143,6 +159,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                       value={employeeData.phone}
                       onChange={(e) => handleChange("phone", e.target.value)}
                       fullWidth
+                      error={!!errors.phone}
+                      helperText={errors.phone}
                     />
                   </td>
                 </tr>
