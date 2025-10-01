@@ -15,12 +15,12 @@ import {
   PiList,
   PiListChecks,
   PiSignOutLight,
-  PiTimerLight,
   PiUserPlus,
 } from "react-icons/pi";
 import { getNotifications } from "../../redux/action/notification";
 import { getTasks } from "../../redux/action/task";
 import ChangePassword from "../../Pages/Auth/ChangePassword";
+import TimeZone from "../TimeZone/TimeZone";
 
 const blue = {
   100: "#DAECFF",
@@ -102,16 +102,9 @@ const Navbar = ({ setShowSidebar }) => {
   const dispatch = useDispatch();
 
   /////////////////////////////////////////// STATES ////////////////////////////////////////////////
-  const [date, setDate] = useState(new Date());
   const [openPasswordChange, setOpenPasswordChange] = useState(false);
 
   /////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
-  useEffect(() => {
-    var timer = setInterval(() => setDate(new Date()), 1000);
-    return function cleanup() {
-      clearInterval(timer);
-    };
-  });
   useEffect(() => {
     dispatch(getNotifications());
     dispatch(getTasks());
@@ -141,11 +134,7 @@ const Navbar = ({ setShowSidebar }) => {
               )}`}>
               <PiList className="text-[25px]" />
             </IconButton>
-            <div>
-              <p className="text-sky-400 text-xl gap-1 flex items-center">
-                <PiTimerLight className="text-[25px]" /> {date.toLocaleTimeString()}
-              </p>
-            </div>
+            <TimeZone />
           </div>
 
           {/* right section */}
