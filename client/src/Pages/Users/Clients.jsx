@@ -20,7 +20,7 @@ const Clients = () => {
     {
       field: "uid",
       headerName: "ID",
-      width: 70,
+      width: 80,
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
@@ -30,9 +30,11 @@ const Clients = () => {
     },
     {
       headerClassName: "super-app-theme--header",
-      field: "Client Name",
+      field: "firstName",
       headerName: "Client Name",
-      width: "200",
+      flex: 1,
+      minWidth: 200,
+      valueGetter: (params) => `${params.row.firstName} ${params.row.lastName}`,
       renderCell: (params) => (
         <div className="capitalize text-[#20aee3] font-primary hover:text-[#007bff] cursor-pointer font-light">
           {params.row.firstName} {params.row.lastName}
@@ -41,29 +43,33 @@ const Clients = () => {
     },
     {
       field: "username",
-      headerName: "Client Username",
+      headerName: "Username",
       headerClassName: "super-app-theme--header",
-      width: "200",
+      flex: 0.8,
+      minWidth: 150,
       renderCell: (params) => <div className="capitalize font-primary">{params.row.username}</div>,
-    },
-    {
-      field: "phone",
-      headerName: "Phone",
-      headerClassName: "super-app-theme--header",
-      width: "150",
-      renderCell: (params) => <div className="font-primary">{params.row.phone}</div>,
     },
     {
       field: "email",
       headerName: "Email",
       headerClassName: "super-app-theme--header",
-      width: "220",
-      renderCell: (params) => <div className="font-primary">{params.row?.email}</div>,
+      flex: 1.2,
+      minWidth: 220,
+      renderCell: (params) => <div className="text-[#20aee3] font-primary font-light">{params.row?.email}</div>,
+    },
+    {
+      field: "phone",
+      headerName: "Phone",
+      headerClassName: "super-app-theme--header",
+      flex: 0.7,
+      minWidth: 140,
+      renderCell: (params) => <div className="font-primary">{params.row.phone}</div>,
     },
     {
       field: "action",
       headerName: "Action",
-      width: 180,
+      width: 100,
+      sortable: false,
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <div className="flex gap-[10px]">
@@ -126,6 +132,11 @@ const Clients = () => {
     setOpenDeleteModal(true);
   };
 
+  // Sort clients by createdAt (most recent first)
+  const sortedClients = [...clients].sort((a, b) => {
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  });
+
   return (
     <div className="w-full">
 
@@ -140,7 +151,7 @@ const Clients = () => {
         setIsFiltered={setIsFiltered}
       />
       <Table
-        rows={clients}
+        rows={sortedClients}
         columns={columns}
         isFetching={isFetching}
         error={error}

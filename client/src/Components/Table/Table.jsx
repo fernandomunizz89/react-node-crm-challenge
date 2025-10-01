@@ -4,7 +4,7 @@ import { DataGrid } from "@mui/x-data-grid";
 import { Loader } from "../../utils";
 import Snackbar from "@mui/material/Snackbar";
 
-const Table = ({ columns, rows, isFetching, error, rowsPerPage }) => {
+const Table = ({ columns, rows, isFetching, error, rowsPerPage, sortModel }) => {
   //////////////////////////////////////// STATES //////////////////////////////////////
   const [state, setState] = React.useState({
     open: false,
@@ -55,6 +55,9 @@ const Table = ({ columns, rows, isFetching, error, rowsPerPage }) => {
               initialState={{
                 pagination: {
                   paginationModel: { pageSize: rowsPerPage },
+                },
+                sorting: {
+                  sortModel: sortModel || [],
                 },
               }}
               getRowId={(row) => row._id}

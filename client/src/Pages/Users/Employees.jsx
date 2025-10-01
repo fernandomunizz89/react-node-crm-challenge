@@ -19,7 +19,7 @@ const Employees = memo(() => {
     {
       field: "uid",
       headerName: "ID",
-      width: 120,
+      width: 80,
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <Tooltip title={""}>
@@ -28,10 +28,12 @@ const Employees = memo(() => {
       ),
     },
     {
-      field: "Employee Name",
+      field: "firstName",
       headerName: "Employee Name",
       headerClassName: "super-app-theme--header",
-      width: 220,
+      flex: 1,
+      minWidth: 200,
+      valueGetter: (params) => `${params.row.firstName} ${params.row.lastName}`,
       renderCell: (params) => (
         <div className="text-[#20aee3] capitalize font-primary font-light">
           {params.row.firstName} {params.row.lastName}
@@ -42,19 +44,20 @@ const Employees = memo(() => {
       field: "username",
       headerName: "Username",
       headerClassName: "super-app-theme--header",
-      width: 200,
+      flex: 0.8,
+      minWidth: 150,
       renderCell: (params) => (
         <div className="font-primary capitalize">
           {params.row.username}
         </div>
       ),
     },
-
     {
       field: "email",
       headerName: "Email",
       headerClassName: "super-app-theme--header",
-      width: 200,
+      flex: 1.2,
+      minWidth: 220,
       renderCell: (params) => (
         <div className="text-[#20aee3] font-primary font-light">{params.row.email}</div>
       ),
@@ -63,13 +66,15 @@ const Employees = memo(() => {
       field: "phone",
       headerName: "Phone",
       headerClassName: "super-app-theme--header",
-      width: 200,
+      flex: 0.7,
+      minWidth: 140,
       renderCell: (params) => <div className="font-primary">{params.row.phone}</div>,
     },
     {
       field: "action",
       headerName: "Action",
-      width: 180,
+      width: 100,
+      sortable: false,
       headerClassName: "super-app-theme--header",
       renderCell: (params) => (
         <div className="flex gap-[10px]">
@@ -128,6 +133,11 @@ const Employees = memo(() => {
     setOpenDeleteModal(true);
   };
 
+  // Sort employees by createdAt (most recent first)
+  const sortedEmployees = [...employees].sort((a, b) => {
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  });
+
   return (
     <div className="w-full">
       <EditEmployee open={openEditModal} setOpen={setOpenEditModal} />
@@ -142,7 +152,7 @@ const Employees = memo(() => {
       />
 
       <Table
-        rows={employees}
+        rows={sortedEmployees}
         columns={columns}
         isFetching={isFetching}
         error={error}
